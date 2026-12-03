@@ -1,11 +1,13 @@
 'use client';
 
-import { startTransition, useEffect, useRef, useState, type CSSProperties } from "react";
+import { memo, useCallback, useEffect, useRef, useState, ViewTransition, type CSSProperties, type PointerEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { projectsData } from "./data/projects";
+import { projectsData, type Project } from "./data/projects";
+import { siteConfig } from "./data/site";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { PortfolioCursor } from "@/components/portfolio-cursor";
+import { useTheme } from "@/components/use-theme";
 
 const experienceTimeline = [
   {
@@ -14,11 +16,12 @@ const experienceTimeline = [
     logo: "/images/companies/aziro.png",
     location: "Chennai, India",
     period: "Nov 2023 – Present",
-    summary: "Lead product design across enterprise infrastructure and AI-assisted workflows.",
+    summary: "Lead product design for enterprise cloud orchestration, infrastructure administration, and AI-assisted workflows.",
     highlights: [
-      "Lead end-to-end UX for cloud orchestration and infrastructure administration.",
-      "Design provisioning, role-based access, deployment monitoring, and operational workflows.",
-      "Designed an AI-assisted onboarding journey around clear task ownership and status visibility.",
+      "Led end-to-end UX for cloud orchestration and infrastructure platforms that received strong usability audit scores.",
+      "Designed an AI-powered onboarding platform that cut HR onboarding time by 70%.",
+      "Designed and launched a CSAT survey platform that reached ~90% user satisfaction and white-label readiness.",
+      "Introduced design system practices that improved consistency and reduced UI rework across enterprise apps.",
     ],
   },
   {
@@ -27,11 +30,12 @@ const experienceTimeline = [
     logo: "/images/companies/swirepay.png",
     location: "Chennai, India",
     period: "Apr 2023 – Nov 2023",
-    summary: "Improve payment and event-booking flows through research and accessible design.",
+    summary: "Improved payment and event-booking products through research and accessible design.",
     highlights: [
-      "Used research and usability testing to identify friction in transaction completion.",
-      "Built a WCAG-compliant design system for consistent product experiences.",
-      "Designed event seat selection and booking flows.",
+      "Ran user research and usability audits that reduced transaction completion time by 50%.",
+      "Built a WCAG-compliant design system with custom iconography and illustrations.",
+      "Designed event seat-booking flows with micro-interactions that improved user retention by 25%.",
+      "Mentored junior designers and standardised design review practices.",
     ],
   },
   {
@@ -40,10 +44,11 @@ const experienceTimeline = [
     logo: "/images/companies/mckinsey.png",
     location: "Chennai, India",
     period: "Apr 2016 – Mar 2023",
-    summary: "Turn complex information into clear visual systems and useful internal tools.",
+    summary: "Turned complex information into clear visual systems and useful internal tools.",
     highlights: [
-      "Designed an HRIS dashboard for safe office seat booking across regions during COVID.",
-      "Created a global design repository to make team assets easier to find and reuse.",
+      "Led UX for an HRIS dashboard that enabled safe office seat booking across regions within 3 months during COVID.",
+      "Created a global design repository that cut asset search time by 60%.",
+      "Drove visual storytelling initiatives that improved C-suite presentation engagement by 50%.",
     ],
   },
   {
@@ -52,52 +57,133 @@ const experienceTimeline = [
     logo: "/images/companies/jet-airways.png",
     location: "Chennai, India",
     period: "Nov 2013 – Apr 2016",
-    summary: "Build a front-line service perspective on customer and operational experiences.",
+    summary: "Built a front-line understanding of service operations and the people inside them.",
     highlights: [
-      "Managed and trained a 20-person customer service team.",
-      "Wrote baggage-service procedures for recurring operational issues.",
-      "Supported more than 500 baggage-service issue resolutions each month.",
+      "Managed and trained a 20-member service team, improving complaint resolution KPIs by 40%.",
+      "Authored baggage-service SOPs that resolved 500+ issues every month.",
+      "Named Star Performer three years in a row for leadership in team development.",
     ],
   },
 ];
 
-const categories = ["All", "Enterprise UX", "SaaS UX", "AI & Workflows"];
-
-const networks = [
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/allwin-alex91/", mark: "linkedin" },
-  { label: "Behance", href: "https://www.behance.net/allwinalex", mark: "behance" },
-  { label: "Naukri", href: "https://www.naukri.com/mnjuser/profile", mark: "naukri" },
-  { label: "Naukri Gulf", href: "https://www.naukrigulf.com/mnj/userProfile/myCV?source=gnbHeader", mark: "naukri-gulf" },
-  { label: "Instagram", href: "https://www.instagram.com/myself_allwin/", mark: "instagram" },
+const workflowSteps = [
+  { title: "PRD synthesis", body: "AI condenses long infrastructure PRDs into workflow clusters and edge cases before any wireframe." },
+  { title: "Workflow mapping", body: "Repeated sequences and redundant states are found early, so complexity drops before design starts." },
+  { title: "Cursor prototypes", body: "React-aware layouts test real table behaviour and responsive patterns, not just static frames." },
+  { title: "GitLab previews", body: "Stakeholders review production-like builds, so feedback arrives sooner and handoff is unambiguous." },
+  { title: "Engineering validation", body: "Feasibility, states, and accessibility are checked with developers before anything ships." },
 ];
+
+const workflowBenefits = ["Faster iteration cycles", "Earlier edge-case discovery", "Less handoff ambiguity", "Quicker stakeholder approval"];
+
+const toolkit = ["Figma", "FigJam", "Cursor", "Claude", "ChatGPT", "Gemini", "GitLab", "Carbon Design System", "Miro", "Jira", "Obsidian"];
+
+const categories = ["All", "Enterprise UX", "SaaS UX", "AI & Workflows"];
 
 function SocialMark({ mark }: { mark: string }) {
   if (mark === "linkedin") return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 3.5a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4ZM3.4 9.5H7v11H3.4v-11Zm5.8 0h3.4V11h.05c.47-.9 1.62-1.85 3.34-1.85 3.57 0 4.23 2.35 4.23 5.4v5.95h-3.55v-5.27c0-1.26-.02-2.88-1.76-2.88-1.77 0-2.04 1.38-2.04 2.79v5.36H9.2v-11Z" /></svg>;
   if (mark === "instagram") return <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle className="social-mark-flash" cx="17.6" cy="6.6" r="1" /></svg>;
-  if (mark === "behance") return <span className="social-wordmark social-wordmark-behance" aria-hidden="true">Bē</span>;
-  if (mark === "naukri-gulf") return <span className="social-wordmark social-wordmark-naukri social-wordmark-gulf" aria-hidden="true"><span>naukri</span><small>GULF</small></span>;
-  return <span className="social-wordmark social-wordmark-naukri" aria-hidden="true"><span>naukri</span></span>;
+  return <span className="social-wordmark social-wordmark-behance" aria-hidden="true">Bē</span>;
 }
 
+const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+type ProjectCardProps = {
+  project: Project;
+  index: number;
+  total: number;
+  isFlipped: boolean;
+  onFlipChange: (id: string, flipped: boolean | "toggle") => void;
+};
+
+const ProjectCard = memo(function ProjectCard({ project, index, total, isFlipped, onFlipChange }: ProjectCardProps) {
+  const ropePosition = (index + 0.5) / total;
+  const ropeDrop = 48 * 4 * ropePosition * (1 - ropePosition);
+  const frame = useRef(0);
+
+  const onPointerMove = (event: PointerEvent<HTMLElement>) => {
+    if (event.pointerType !== "mouse" || reducedMotion()) return;
+    const target = event.currentTarget;
+    const { clientX, clientY } = event;
+    if (frame.current) return;
+    frame.current = window.requestAnimationFrame(() => {
+      frame.current = 0;
+      const bounds = target.getBoundingClientRect();
+      const x = Math.max(-1, Math.min(1, ((clientX - bounds.left) / bounds.width - 0.5) * 2));
+      const y = Math.max(-1, Math.min(1, ((clientY - bounds.top) / bounds.height - 0.5) * 2));
+      target.style.setProperty("--card-rotate-x", `${y * -7}deg`);
+      target.style.setProperty("--card-rotate-y", `${x * 8}deg`);
+      target.style.setProperty("--card-glow-x", `${(x + 1) * 50}%`);
+      target.style.setProperty("--card-glow-y", `${(y + 1) * 50}%`);
+      target.style.setProperty("--card-glow-hue", `${198 + ((x + 1) / 2) * 82}`);
+    });
+  };
+
+  const onPointerLeave = (event: PointerEvent<HTMLElement>) => {
+    if (frame.current) window.cancelAnimationFrame(frame.current);
+    frame.current = 0;
+    onFlipChange(project.id, false);
+    const target = event.currentTarget;
+    target.style.setProperty("--card-rotate-x", "0deg");
+    target.style.setProperty("--card-rotate-y", "0deg");
+    target.style.setProperty("--card-glow-x", "50%");
+    target.style.setProperty("--card-glow-y", "45%");
+    target.style.setProperty("--card-glow-hue", "218");
+  };
+
+  return (
+    <article
+      className="project-row"
+      style={{ "--rope-drop": `${ropeDrop}px` } as CSSProperties}
+      data-flipped={isFlipped}
+      onPointerEnter={(event) => { if (event.pointerType === "mouse" && !reducedMotion()) onFlipChange(project.id, true); }}
+      onPointerMove={onPointerMove}
+      onPointerLeave={onPointerLeave}
+    >
+      <div className="project-card-shell">
+        <span className="project-card-sheen" aria-hidden="true" />
+        <button className="project-flip-toggle" type="button" aria-pressed={isFlipped} aria-label={isFlipped ? `Show ${project.title} overview` : `Show ${project.title} objective`} onClick={() => onFlipChange(project.id, "toggle")}>
+          {isFlipped ? "Overview" : "Objective"}
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-5L4 8m0 0V4m0 4h4M4 13a8 8 0 0 0 14 5l2-2m0 0v4m0-4h-4" /></svg>
+        </button>
+        <div className="project-card-flipper">
+          <div className="project-card-face project-card-front" inert={isFlipped} aria-hidden={isFlipped}>
+            <Link className="project-card-deep-dive" href={`/projects/${project.id}`} aria-label={`Open ${project.title} case study`}>
+              <ViewTransition name={`project-image-${project.id}`} share="project-morph">
+                <div className="project-card-image" aria-hidden="true">
+                  <Image src={project.image} alt="" fill sizes="(max-width: 760px) 84vw, 25vw" className="project-image" />
+                  <span className="project-image-index" aria-hidden="true">0{index + 1} <span>/ 0{total}</span></span>
+                </div>
+              </ViewTransition>
+              <div className="project-copy">
+                <p className="project-category">{project.category} <span aria-hidden="true">·</span> {project.subtitle}</p>
+                <h3>{project.title}</h3>
+                <p className="project-description">{project.description}</p>
+                <ul className="project-tags" aria-label={`${project.title} focus areas`}>
+                  {project.tags.slice(0, 2).map((tag) => <li key={tag}>{tag}</li>)}
+                </ul>
+              </div>
+            </Link>
+          </div>
+          <div className="project-card-face project-card-back" inert={!isFlipped} aria-hidden={!isFlipped}>
+            <p className="project-back-eyebrow">Project objective <span aria-hidden="true">/ 0{index + 1}</span></p>
+            <h3>{project.title}</h3>
+            <p className="project-objective">{project.challenge}</p>
+            <div className="project-outcome"><span>Outcome</span><p>{project.results}</p></div>
+            <Link className="text-link project-deep-dive-link" href={`/projects/${project.id}`} aria-label={`Explore the ${project.title} deep dive`}>Explore the deep dive <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" /></svg></Link>
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+});
+
 export default function Home() {
-  const [theme, setTheme] = useState<"dark" | "light">("light");
+  const { theme, toggleTheme } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeCategory, setActiveCategory] = useState("All");
   const [activeFlippedProjectId, setActiveFlippedProjectId] = useState<string | null>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    const savedTheme = window.localStorage.getItem("theme");
-    if (savedTheme === "dark" || savedTheme === "light") {
-      startTransition(() => setTheme(savedTheme));
-    }
-  }, []);
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    document.documentElement.classList.toggle("dark", theme === "dark");
-    window.localStorage.setItem("theme", theme);
-  }, [theme]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -111,29 +197,13 @@ export default function Home() {
     return () => window.removeEventListener("keydown", closeOnEscape);
   }, [menuOpen]);
 
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (!("IntersectionObserver" in window)) return;
-
-    document.documentElement.classList.add("motion-ready");
-    return () => document.documentElement.classList.remove("motion-ready");
+  const onFlipChange = useCallback((id: string, flipped: boolean | "toggle") => {
+    setActiveFlippedProjectId((current) => {
+      if (flipped === "toggle") return current === id ? null : id;
+      if (flipped) return id;
+      return current === id ? null : current;
+    });
   }, []);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (!("IntersectionObserver" in window)) return;
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
-      });
-    }, { threshold: 0.12, rootMargin: "0px 0px -36px 0px" });
-
-    document.querySelectorAll<HTMLElement>("[data-reveal]:not(.is-visible)").forEach((item) => observer.observe(item));
-    return () => observer.disconnect();
-  }, [activeCategory]);
 
   const visibleProjects = activeCategory === "All"
     ? projectsData
@@ -142,7 +212,7 @@ export default function Home() {
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <div className="portfolio-shell" data-theme={theme}>
+    <div className="portfolio-shell">
       <PortfolioCursor />
       <a className="skip-link" href="#main-content">Skip to main content</a>
       <header className="site-header glass-surface">
@@ -153,6 +223,7 @@ export default function Home() {
         <nav className="desktop-nav" aria-label="Main navigation">
           <a href="#about">About</a>
           <a href="#work">Work</a>
+          <a href="#process">Process</a>
           <a href="#experience">Experience</a>
           <a href="#contact">Contact</a>
         </nav>
@@ -161,10 +232,9 @@ export default function Home() {
           <Button
             variant="ghost"
             size="icon"
-            ref={menuButtonRef}
             type="button"
             className="theme-toggle"
-            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+            onClick={(event) => toggleTheme({ x: event.clientX, y: event.clientY })}
             aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
             title={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
           >
@@ -178,6 +248,7 @@ export default function Home() {
           <Button
             variant="ghost"
             size="icon"
+            ref={menuButtonRef}
             type="button"
             className="menu-toggle"
             onClick={() => setMenuOpen((open) => !open)}
@@ -193,6 +264,7 @@ export default function Home() {
         <nav className="mobile-nav glass-surface" id="mobile-navigation" aria-label="Mobile navigation" hidden={!menuOpen}>
           <a href="#about" onClick={closeMenu}>About</a>
           <a href="#work" onClick={closeMenu}>Work</a>
+          <a href="#process" onClick={closeMenu}>Process</a>
           <a href="#experience" onClick={closeMenu}>Experience</a>
           <a href="#contact" onClick={closeMenu}>Contact</a>
         </nav>
@@ -200,16 +272,16 @@ export default function Home() {
       <main id="main-content">
         <section className="hero" id="home" aria-labelledby="hero-title">
           <div className="hero-layout page-width">
-            <div className="hero-copy" data-reveal>
-              <p className="hero-role"><span className="role-dot" aria-hidden="true" /> <span>Allwin Alex</span><span aria-hidden="true">·</span><span>Senior product designer</span></p>
+            <div className="hero-copy" data-hero-enter>
+              <p className="hero-role"><span className="role-dot" aria-hidden="true" /> <span>Allwin Alex</span><span aria-hidden="true">·</span><span>Enterprise product designer</span></p>
               <h1 id="hero-title">Complex systems.<br /><span>Clear decisions.</span></h1>
-              <p className="hero-statement">I design cloud, SaaS, and AI products that help people make confident decisions.</p>
+              <p className="hero-statement">I design cloud, SaaS, and AI platforms that turn dense operational workflows into confident decisions. Currently UX Lead at Aziro.</p>
               <div className="hero-actions">
                 <a className={buttonVariants({ variant: "default", size: "lg", className: "button-primary" })} href="#work">View selected work</a>
-                <a className={buttonVariants({ variant: "outline", size: "lg", className: "button-quiet" })} href="/Allwin_Alex_Resume.pdf" download>Download résumé <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 17v3h14v-3" /></svg></a>
+                <a className={buttonVariants({ variant: "outline", size: "lg", className: "button-quiet" })} href={siteConfig.resume} target="_blank" rel="noopener">Résumé (PDF) <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 17v3h14v-3" /></svg></a>
               </div>
             </div>
-            <figure className="hero-media hero-hairline" data-reveal onPointerMove={(event) => {
+            <figure className="hero-media hero-hairline" data-hero-enter onPointerMove={(event) => {
               if (event.pointerType !== "mouse") return;
               const bounds = event.currentTarget.getBoundingClientRect();
               event.currentTarget.style.setProperty("--pointer-x", `${((event.clientX - bounds.left) / bounds.width - 0.5) * 2}`);
@@ -224,13 +296,22 @@ export default function Home() {
                 <span className="portrait-orbit portrait-orbit-two" />
                 <span className="portrait-grid" />
               </div>
-                  <Image
-                src={theme === "dark" ? "/images/allwin-hero-dark-cutout.png" : "/images/allwin-hero-light-cutout.png"}
-                alt={theme === "dark" ? "Allwin Alex in a black suit, monochrome portrait." : "Allwin Alex in a blue blazer and white shirt."}
+              {/* Both portraits are in the markup; CSS shows the one for the active theme, so there is no swap after load. */}
+              <Image
+                src="/images/allwin-hero-light-cutout.png"
+                alt="Allwin Alex in a blue blazer and white shirt."
                 fill
                 priority
                 sizes="(max-width: 700px) 96vw, 48vw"
-                className="hero-photo"
+                className="hero-photo hero-photo-light"
+              />
+              <Image
+                src="/images/allwin-hero-dark-cutout.png"
+                alt=""
+                fill
+                loading="lazy"
+                sizes="(max-width: 700px) 96vw, 48vw"
+                className="hero-photo hero-photo-dark"
               />
               <div className="hero-orbit-label glass-surface" aria-hidden="true">
                 <span className="orbit-label-mark">A.</span>
@@ -242,25 +323,25 @@ export default function Home() {
               </figcaption>
             </figure>
           </div>
-          <div className="hero-proof page-width" aria-label="Career highlights">
+          <div className="hero-proof page-width" aria-label="Career highlights" data-hero-enter>
             <div className="hero-proof-intro">Clarity, measured in outcomes</div>
             <div><strong>9+</strong><span>Years in product design</span></div>
-            <div><strong>30+</strong><span>Enterprise projects</span></div>
-            <div><strong>5+</strong><span>AI workflows designed</span></div>
+            <div><strong>70%</strong><span>Less HR onboarding time</span></div>
+            <div><strong>~90%</strong><span>CSAT platform satisfaction</span></div>
             <a className="hero-proof-link" href="#work">Explore the work <svg className="explore-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7 17 17M17 7v10H7" /></svg></a>
           </div>
         </section>
 
         <section className="ux-focus page-width section-space" id="about" tabIndex={-1} aria-labelledby="about-title">
           <div className="ux-focus-heading" data-reveal>
-            <p className="section-kicker">Product design, in practice</p>
+            <p className="section-kicker">What I bring</p>
             <h2 id="about-title">I make the next step clear.</h2>
-            <p>From cloud operations to onboarding, I design the moments where people need to understand a system and move work forward.</p>
+            <p>Enterprise product designer with 9+ years across infrastructure platforms, SaaS, and service operations. I work from PRD to production alongside engineering, so the design that ships is the design that was tested.</p>
           </div>
           <div className="ux-focus-grid">
-            <article data-reveal><span>01 / SEE THE SYSTEM</span><h3>Complex workflows</h3><p>Map roles, states, permissions, and hand-offs so teams can see how work moves.</p></article>
-            <article data-reveal><span>02 / SHAPE THE FLOW</span><h3>Useful interfaces</h3><p>Turn dense operational tasks into clear dashboards, guided steps, and readable decisions.</p></article>
-            <article data-reveal><span>03 / MAKE IT BUILDABLE</span><h3>Product foundations</h3><p>Bring interaction patterns, accessibility, and engineering constraints into one coherent experience.</p></article>
+            <article data-reveal><span>01 / ENTERPRISE INFRASTRUCTURE</span><h3>Operational systems UX</h3><p>Provisioning, RBAC, deployment monitoring, and multi-tenant administration for DevOps and IT teams.</p></article>
+            <article data-reveal><span>02 / AI-ASSISTED DESIGN</span><h3>Faster, sharper iteration</h3><p>AI for PRD synthesis and research clustering; Cursor for React-aware prototypes stakeholders can actually click.</p></article>
+            <article data-reveal><span>03 / BUILT TO SHIP</span><h3>Systems, accessibility, delivery</h3><p>Carbon-based design systems, WCAG-minded patterns, and GitLab preview reviews that remove handoff ambiguity.</p></article>
           </div>
         </section>
 
@@ -268,9 +349,9 @@ export default function Home() {
           <div className="page-width work-inner">
             <div className="work-heading" data-reveal>
               <div>
-                <p className="section-kicker">Selected work <span aria-hidden="true">/ 04 case studies</span></p>
+                <p className="section-kicker">Selected work <span aria-hidden="true">/ 0{projectsData.length} case studies</span></p>
                 <h2 id="work-title">The work, in practice.</h2>
-                <p className="section-description">Four projects shaped by the people who use them and the systems they rely on.</p>
+                <p className="section-description">Four enterprise products shaped by the people who use them and the systems they rely on.</p>
               </div>
               <div className="work-filters glass-surface" role="group" aria-label="Filter projects by category">
                 {categories.map((category) => (
@@ -294,84 +375,48 @@ export default function Home() {
                 <defs><linearGradient id="hanging-wire-gradient" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#7899c8" stopOpacity=".5" /><stop offset=".5" stopColor="#9f91cf" /><stop offset="1" stopColor="#7899c8" stopOpacity=".5" /></linearGradient></defs>
                 <path d="M0 8 Q500 180 1000 8" />
               </svg>
-              {visibleProjects.map((project, index) => {
-                const isProjectFlipped = activeFlippedProjectId === project.id;
-                const ropePosition = (index + 0.5) / visibleProjects.length;
-                const ropeDrop = 48 * 4 * ropePosition * (1 - ropePosition);
-                return (
-                <article
-                  className="project-row"
+              {visibleProjects.map((project, index) => (
+                <ProjectCard
                   key={project.id}
-                  style={{ "--rope-drop": `${ropeDrop}px` } as CSSProperties}
-                  data-reveal
-                  data-flipped={isProjectFlipped}
-                  onPointerEnter={(event) => {
-                    if (event.pointerType === "mouse" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-                      setActiveFlippedProjectId(project.id);
-                    }
-                  }}
-                  onPointerMove={(event) => {
-                    if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-                    const bounds = event.currentTarget.getBoundingClientRect();
-                    const x = Math.max(-1, Math.min(1, ((event.clientX - bounds.left) / bounds.width - 0.5) * 2));
-                    const y = Math.max(-1, Math.min(1, ((event.clientY - bounds.top) / bounds.height - 0.5) * 2));
-                    event.currentTarget.style.setProperty("--card-rotate-x", `${y * -7}deg`);
-                    event.currentTarget.style.setProperty("--card-rotate-y", `${x * 8}deg`);
-                    event.currentTarget.style.setProperty("--card-glow-x", `${(x + 1) * 50}%`);
-                    event.currentTarget.style.setProperty("--card-glow-y", `${(y + 1) * 50}%`);
-                    event.currentTarget.style.setProperty("--card-glow-hue", `${198 + ((x + 1) / 2) * 82}`);
-                  }}
-                  onPointerLeave={(event) => {
-                    setActiveFlippedProjectId((current) => current === project.id ? null : current);
-                    event.currentTarget.style.setProperty("--card-rotate-x", "0deg");
-                    event.currentTarget.style.setProperty("--card-rotate-y", "0deg");
-                    event.currentTarget.style.setProperty("--card-glow-x", "50%");
-                    event.currentTarget.style.setProperty("--card-glow-y", "45%");
-                    event.currentTarget.style.setProperty("--card-glow-hue", "218");
-                  }}
-                >
-                  <div className="project-card-shell">
-                    <span className="project-card-sheen" aria-hidden="true" />
-                    <button className="project-flip-toggle" type="button" aria-pressed={isProjectFlipped} aria-label={isProjectFlipped ? `Show ${project.title} overview` : `Show ${project.title} objective`} onClick={() => setActiveFlippedProjectId((current) => current === project.id ? null : project.id)}>
-                      {isProjectFlipped ? "Overview" : "Objective"}
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-5L4 8m0 0V4m0 4h4M4 13a8 8 0 0 0 14 5l2-2m0 0v4m0-4h-4" /></svg>
-                    </button>
-                    <div className="project-card-flipper">
-                    <div className="project-card-face project-card-front" inert={isProjectFlipped} aria-hidden={isProjectFlipped}>
-                      <Link className="project-card-deep-dive" href={`/projects/${project.id}`} aria-label={`Open ${project.title} case study`}>
-                      <div className="project-card-image" aria-hidden="true">
-                        <Image
-                          src={project.image}
-                          alt=""
-                          fill
-                          sizes="(max-width: 760px) 84vw, 25vw"
-                          priority={index === 0}
-                          className="project-image"
-                        />
-                        <span className="project-image-index" aria-hidden="true">0{index + 1} <span>/ 0{visibleProjects.length}</span></span>
-                      </div>
-                      <div className="project-copy">
-                        <p className="project-category">{project.category} <span aria-hidden="true">·</span> {project.subtitle}</p>
-                        <h3>{project.title}</h3>
-                        <p className="project-description">{project.description}</p>
-                        <ul className="project-tags" aria-label={`${project.title} focus areas`}>
-                          {project.tags.slice(0, 2).map((tag) => <li key={tag}>{tag}</li>)}
-                        </ul>
-                      </div>
-                      </Link>
-                    </div>
-                    <div className="project-card-face project-card-back" inert={!isProjectFlipped} aria-hidden={!isProjectFlipped}>
-                      <p className="project-back-eyebrow">Project objective <span aria-hidden="true">/ 0{index + 1}</span></p>
-                      <h3>{project.title}</h3>
-                      <p className="project-objective">{project.challenge}</p>
-                      <div className="project-outcome"><span>Outcome</span><p>{project.results}</p></div>
-                      <Link className="text-link project-deep-dive-link" href={`/projects/${project.id}`} aria-label={`Explore the ${project.title} deep dive`}>Explore the deep dive <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" /></svg></Link>
-                    </div>
-                    </div>
-                  </div>
-                </article>
-                );
-              })}
+                  project={project}
+                  index={index}
+                  total={visibleProjects.length}
+                  isFlipped={activeFlippedProjectId === project.id}
+                  onFlipChange={onFlipChange}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="process-section section-space" id="process" aria-labelledby="process-title">
+          <div className="page-width">
+            <div className="process-heading" data-reveal>
+              <p className="section-kicker">How I work · AI-assisted</p>
+              <h2 id="process-title">From PRD to production, with fewer surprises.</h2>
+              <p className="section-description">My process moved from static handoff to validated, buildable flows. AI handles the synthesis; I keep the judgement, the people, and the craft.</p>
+            </div>
+            <div className="process-compare" data-reveal>
+              <div><span>Before</span><p>PRD <i aria-hidden="true">→</i> Figma <i aria-hidden="true">→</i> static handoff</p></div>
+              <div><span>Now</span><p>PRD <i aria-hidden="true">→</i> AI synthesis <i aria-hidden="true">→</i> Cursor prototype <i aria-hidden="true">→</i> GitLab preview <i aria-hidden="true">→</i> validated build</p></div>
+            </div>
+            <ol className="process-steps">
+              {workflowSteps.map((step, index) => (
+                <li key={step.title} data-reveal style={{ "--step-index": index } as CSSProperties}>
+                  <span className="process-step-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                  <h3>{step.title}</h3>
+                  <p>{step.body}</p>
+                </li>
+              ))}
+            </ol>
+            <div className="process-footer" data-reveal>
+              <ul className="process-benefits" aria-label="What this changes">
+                {workflowBenefits.map((benefit) => <li key={benefit}>{benefit}</li>)}
+              </ul>
+              <div className="process-toolkit">
+                <h3>Toolkit</h3>
+                <ul>{toolkit.map((tool) => <li key={tool}>{tool}</li>)}</ul>
+              </div>
             </div>
           </div>
         </section>
@@ -382,6 +427,7 @@ export default function Home() {
             <p className="section-kicker">Experience</p>
             <h2 id="experience-title">A career shaped by people and systems.</h2>
             <p className="section-description">From customer operations to leading product design for enterprise software.</p>
+            <a className="text-link experience-resume-link" href={siteConfig.resume} target="_blank" rel="noopener">Full résumé (PDF) <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" /></svg></a>
           </div>
           <div className="experience-list">
             {experienceTimeline.map((job, index) => (
@@ -413,19 +459,19 @@ export default function Home() {
             <div className="contact-main" data-reveal>
               <p className="section-kicker">Have a complex problem?</p>
               <h2 id="contact-title">Let’s make it feel clear.</h2>
-              <p className="section-description">For product design roles, enterprise UX projects, or a thoughtful conversation about systems design.</p>
+              <p className="section-description">Open to senior product design and UX lead roles, in India or globally, and to conversations about enterprise systems design.</p>
               <div className="contact-actions">
-                <a className={buttonVariants({ variant: "default", size: "lg", className: "button-primary contact-email" })} href="mailto:allwin110@live.in">Email Allwin <span aria-hidden="true">↗</span></a>
+                <a className={buttonVariants({ variant: "default", size: "lg", className: "button-primary contact-email" })} href={`mailto:${siteConfig.email}`}>Email Allwin <span aria-hidden="true">↗</span></a>
               </div>
             </div>
             <aside className="contact-card glass-surface" data-reveal aria-label="Contact and social profiles">
               <div className="contact-card-heading"><span className="contact-card-mark"><Image src="/images/allwin-cutout.png" alt="" fill sizes="40px" className="contact-card-avatar" /></span><div><strong>Allwin Alex</strong><span>Product design · Chennai</span></div></div>
               <h3>Let’s start a conversation.</h3>
-              <a className="contact-card-email" href="mailto:allwin110@live.in">allwin110@live.in <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" /></svg></a>
+              <a className="contact-card-email" href={`mailto:${siteConfig.email}`}>{siteConfig.email} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" /></svg></a>
               <div className="contact-networks">
                 <h4>Elsewhere</h4>
                 <ul>
-                  {networks.map((network) => (
+                  {siteConfig.socials.map((network) => (
                     <li key={network.label}><a className={`social-mark-link social-mark-link-${network.mark}`} href={network.href} target="_blank" rel="noopener noreferrer" aria-label={`${network.label} (opens in a new tab)`} title={network.label}><span className={`social-mark social-mark-${network.mark}`} aria-hidden="true"><SocialMark mark={network.mark} /></span></a></li>
                   ))}
                 </ul>
