@@ -1,119 +1,243 @@
+// Case study copy is taken from the Obsidian vault: Cloud Orchestration Story,
+// Cloud Orchestration Case Study, Global Resume V2 (Key Projects), Metrics Bank
+// and Master Narrative. Nothing here is invented beyond light editing.
+
+export interface ProjectImage {
+  src: string;
+  alt: string;
+  caption: string;
+}
+
+export interface ProjectSection {
+  label: string;
+  title: string;
+  body?: string[];
+  list?: string[];
+  image?: ProjectImage;
+}
+
 export interface Project {
   id: string;
   title: string;
-  subtitle: string;
+  shortTitle: string;
   category: string;
-  description: string;
-  challenge: string;
-  solution: string;
-  results: string;
-  image: string;
-  images?: string[];
-  imageNames?: string[];
+  summary: string;
+  cover: ProjectImage;
+  facts: { label: string; value: string }[];
+  metric?: { value: string; label: string };
+  sections: ProjectSection[];
+  outcomes: string[];
+  learnings?: string[];
   tags: string[];
-  demoUrl: string;
-  githubUrl: string;
 }
+
+const co = "/images/cloud-orchestration";
 
 export const projectsData: Project[] = [
   {
     id: "cloud-orchestration",
     title: "Cloud Orchestration Platform",
-    subtitle: "Enterprise Infrastructure Console",
-    category: "Enterprise UX",
-    description: "End-to-end UX design for enterprise cloud orchestration and infrastructure administration platforms.",
-    challenge: "Operations teams faced massive, error-prone complexity provisioning multi-cloud services, validating role-based access controls (RBAC), and monitoring real-time active deployment states.",
-    solution: "Simplified complex deployment setups and RBAC monitoring controls into a clean unified dashboard. Engineered accessible navigation paradigms and interactive, implementation-aware visual flows.",
-    results: "Received exceptional usability audit scores for operational workflow clarity and infrastructure management experience.",
-    image: "/images/cloud-orchestration-dashboard.png",
-    images: [
-      "/images/cloud-orchestration-dashboard.png",
-      "/images/cloud-orchestration-catalogue.png"
+    shortTitle: "Cloud Orchestration",
+    category: "Enterprise infrastructure",
+    summary:
+      "Centralising provisioning, deployment monitoring, workload orchestration, RBAC and cluster visibility into one enterprise platform for infrastructure teams.",
+    cover: { src: `${co}/workspace-overview.png`, alt: "Cloud Orchestration workspace overview dashboard", caption: "Workspace overview: deployment state, environments and notifications at a glance." },
+    facts: [
+      { label: "Role", value: "End-to-end UX lead" },
+      { label: "Users", value: "Infra admins, DevOps engineers, platform operators" },
+      { label: "Collaboration", value: "PMs, engineers, stakeholders" },
+      { label: "Delivery", value: "React-aware implementation" },
     ],
-    imageNames: [
-      "Workspace Overview Dashboard",
-      "Solution & Pipeline Catalogue"
+    sections: [
+      {
+        label: "Background",
+        title: "One platform for a moving system.",
+        body: [
+          "The platform was designed to simplify infrastructure provisioning, orchestration management and operational visibility for enterprise IT administrators and infrastructure teams.",
+          "The objective: reduce operational friction for teams managing large-scale cloud environments while improving scalability, workflow clarity and deployment efficiency.",
+        ],
+      },
+      {
+        label: "The problem",
+        title: "Fragmented, configuration-heavy workflows.",
+        body: ["Operational visibility was limited, making it hard to understand deployment states, orchestration progress or tenant-level infrastructure conditions. New users struggled to onboard; experienced admins slowed down."],
+        list: ["Deeply nested configuration structures", "Inconsistent workflow sequences", "Unclear infrastructure states", "Overloaded admin interfaces", "Complex RBAC hierarchy management", "Difficult provisioning flows"],
+        image: { src: `${co}/catalogue.png`, alt: "Template catalogue listing deployment, container, VM and pipeline templates", caption: "Provisioning starts from a curated template catalogue instead of nested configuration." },
+      },
+      {
+        label: "The people",
+        title: "Highly technical users, many layers at once.",
+        body: ["Users managed multiple infrastructure layers simultaneously while staying aware of system states, deployment dependencies and permission hierarchies. Large tables and high-density information raised cognitive load during critical work."],
+        list: ["Infrastructure administrators", "DevOps engineers", "Platform operators", "Enterprise IT teams"],
+      },
+      {
+        label: "My role",
+        title: "From discovery to production collaboration.",
+        list: ["UX research and workflow analysis", "Information architecture and workflow restructuring", "UX strategy, wireframing and interaction design", "AI-assisted research synthesis", "Responsive enterprise interface design", "Stakeholder and engineering collaboration", "Implementation-aware UX validation"],
+      },
+      {
+        label: "AI-assisted workflow",
+        title: "AI for synthesis. Cursor for validation.",
+        body: [
+          "AI tools summarised large PRDs, clustered infrastructure workflow patterns, identified repeated pain points and surfaced edge cases earlier in the process.",
+          "Cursor-assisted workflows validated layout structures, responsive behaviour and enterprise table patterns, while GitLab preview deployments let stakeholders review production-like flows early.",
+        ],
+        image: { src: `${co}/cursor-workflow.png`, alt: "Workspace overview being built in Cursor next to its code", caption: "Cursor-assisted validation: the workspace layout tested in code, not just in frames." },
+      },
+      {
+        label: "UX strategy",
+        title: "Reduce complexity without removing capability.",
+        list: ["Progressive disclosure for configuration-heavy workflows", "Less unnecessary hierarchy exposure", "Clearer infrastructure state visibility", "Simplified RBAC navigation", "Restructured provisioning sequences", "Optimised large enterprise data tables"],
+        image: { src: `${co}/workspace-resources.png`, alt: "Workspace resources table with status, type and owner columns", caption: "Enterprise tables designed for scanning: status, type and ownership in predictable columns." },
+      },
+      {
+        label: "Access control",
+        title: "RBAC that reads like a sentence.",
+        body: ["Role and permission hierarchies were flattened into a single readable view, so admins can see who has access to what without drilling through nested settings."],
+        image: { src: `${co}/user-management-rbac.png`, alt: "User management screen showing roles and permissions per resource", caption: "User management: roles and permissions per resource in one table." },
+      },
+      {
+        label: "Operational visibility",
+        title: "Know what is running, and what failed.",
+        body: ["Jobs, statuses and timestamps were brought into one monitoring view, improving orchestration state awareness for operators managing many tenants."],
+        image: { src: `${co}/jobs-monitoring.png`, alt: "Jobs monitoring table with status badges", caption: "Jobs monitoring: orchestration progress and failures surfaced in one place." },
+      },
+      {
+        label: "Systems & accessibility",
+        title: "A foundation built to scale.",
+        body: ["Reusable enterprise components, standardised interactions and predictable navigation created a UX foundation for future orchestration features. Accessibility work focused on visual hierarchy, scanning efficiency, table readability and reducing operational fatigue."],
+      },
     ],
-    tags: ["Enterprise UX", "Figma", "SaaS Console", "WCAG AA", "React-aware Prototyping"],
-    demoUrl: "https://www.behance.net/allwinalex",
-    githubUrl: "https://linkedin.com/in/allwin"
+    outcomes: [
+      "Clearer orchestration workflows",
+      "Improved operational visibility",
+      "Simplified provisioning experiences",
+      "Improved workflow consistency",
+      "Better stakeholder alignment",
+      "Faster validation cycles through AI-assisted workflows and deployment previews",
+    ],
+    learnings: [
+      "Enterprise UX is fundamentally about operational clarity.",
+      "Workflow architecture matters more than visual polish.",
+      "Progressive disclosure is critical in infrastructure-heavy platforms.",
+    ],
+    tags: ["Information architecture", "RBAC", "AI-assisted workflow", "Enterprise tables"],
   },
   {
     id: "ai-onboarding",
-    title: "AI-Powered Onboarding Platform",
-    subtitle: "Aziro Technologies Integration",
-    category: "AI & Workflows",
-    description: "Consolidating HR tools into a unified AI-assisted experience that reduced onboarding effort by 50% and improved stakeholder visibility.",
-    challenge: "The onboarding experience was fragmented across email communication, Excel trackers, WhatsApp groups, and manual updates, generating process delays and coordination overhead.",
-    solution: "Consolidated multiple HR and IT coordination channels into a single AI-assisted staging workflow, automating task assignment and real-time visibility.",
-    results: "Manual onboarding effort was reduced by 50%, enabling instant progress tracking through a centralized dashboard.",
-    image: "/images/onboarding-dashboard.png",
-    images: [
-      "/images/onboarding-dashboard.png",
-      "/images/onboarding-tracker.png",
-      "/images/onboarding-workspace.png",
-      "/images/onboarding-assistant.png"
+    title: "AI-Assisted Onboarding Platform",
+    shortTitle: "AI Onboarding",
+    category: "AI workflows",
+    summary:
+      "Enterprise onboarding reimagined through AI-assisted UX workflows and implementation-aware prototyping, reducing onboarding complexity by nearly 70%.",
+    cover: { src: "/images/onboarding-dashboard.png", alt: "Onboarding executive dashboard", caption: "Executive onboarding dashboard." },
+    metric: { value: "~70%", label: "less onboarding complexity" },
+    facts: [
+      { label: "Role", value: "Lead product designer" },
+      { label: "Problem", value: "Slow onboarding process" },
+      { label: "Approach", value: "AI-assisted UX, implementation-aware prototyping" },
+      { label: "Impact", value: "~70% faster onboarding" },
     ],
-    imageNames: [
-      "Executive Onboarding Dashboard",
-      "New Hire Journey Tracker",
-      "HR Operations Workspace",
-      "AI Onboarding Assistant"
+    sections: [
+      {
+        label: "The problem",
+        title: "A slow, complex onboarding process.",
+        body: ["Onboarding was slow and complex for the teams running it, delaying adoption and stakeholder alignment across operational platforms."],
+        image: { src: "/images/onboarding-tracker.png", alt: "New hire journey tracker", caption: "New-hire journey tracker." },
+      },
+      {
+        label: "The approach",
+        title: "AI-assisted workflows, validated in code.",
+        body: ["I used AI-assisted UX processes to map the workflow and implementation-aware prototyping to validate it early, so the onboarding experience was tested in realistic conditions before handoff."],
+        image: { src: "/images/onboarding-assistant.png", alt: "AI onboarding assistant interface", caption: "AI onboarding assistant." },
+      },
+      {
+        label: "The workspace",
+        title: "One place to run onboarding.",
+        image: { src: "/images/onboarding-workspace.png", alt: "HR operations workspace", caption: "Operations workspace." },
+      },
     ],
-    tags: ["AI HR Workflows", "Workflow Automation", "Dashboard Design", "Systems Thinking"],
-    demoUrl: "https://www.behance.net/allwinalex",
-    githubUrl: "https://linkedin.com/in/allwin"
+    outcomes: ["Onboarding complexity reduced by nearly 70%", "Faster user adoption timelines", "Better stakeholder alignment across operational platforms"],
+    tags: ["AI workflows", "Dashboards", "Prototyping"],
   },
   {
     id: "cloud-director",
-    title: "Cloud Director Platform Modernization",
-    subtitle: "Enterprise Infrastructure Framework",
-    category: "SaaS UX",
-    description: "Unifying enterprise infrastructure management through Carbon Design System adoption, workflow simplification, and cross-platform experience standardization.",
-    challenge: "Each of three legacy applications followed inconsistent visual conventions, navigation patterns, and visual components, creating high cognitive load and design debt.",
-    solution: "Migrated the platform ecosystem to a standardized Carbon Design System-based framework and unified navigation and interaction models.",
-    results: "Redesign successfully reduced administrative setup and task completion times by approximately 50% and minimized context-switching.",
-    image: "/images/cloud-director-dashboard.png",
-    images: [
-      "/images/cloud-director-dashboard.png",
-      "/images/cloud-director-create.png",
-      "/images/cloud-director-infra.png",
-      "/images/cloud-director-workloads.png"
+    title: "Enterprise Cloud Administration Platform",
+    shortTitle: "Cloud Administration",
+    category: "Design systems",
+    summary:
+      "UX modernisation and workflow restructuring through a Carbon Design System migration, improving accessibility, operational consistency and scalable interaction patterns.",
+    cover: { src: "/images/cloud-director-dashboard.png", alt: "Cloud administration overview dashboard", caption: "Overview dashboard." },
+    facts: [
+      { label: "Role", value: "UX lead" },
+      { label: "Problem", value: "Inconsistent UX patterns" },
+      { label: "Action", value: "Carbon Design System migration" },
+      { label: "Impact", value: "Improved accessibility" },
     ],
-    imageNames: [
-      "Overview Dashboard",
-      "Create Environment Workflow",
-      "Infrastructure View",
-      "Workloads View"
+    sections: [
+      {
+        label: "The problem",
+        title: "Inconsistent patterns across the platform.",
+        body: ["Inconsistent UX patterns made the platform harder to learn and harder to make accessible, and created rework for teams."],
+        image: { src: "/images/cloud-director-create.png", alt: "Create environment workflow", caption: "Create-environment workflow." },
+      },
+      {
+        label: "The approach",
+        title: "Migrate to Carbon, restructure the workflows.",
+        body: ["I led UX modernisation and enterprise workflow restructuring on the Carbon Design System, contributing to design system alignment and implementation-aware workflow refinement."],
+        image: { src: "/images/cloud-director-infra.png", alt: "Infrastructure view", caption: "Infrastructure view." },
+      },
+      {
+        label: "Consistency",
+        title: "Scalable interaction patterns.",
+        image: { src: "/images/cloud-director-workloads.png", alt: "Workloads view", caption: "Workloads view." },
+      },
     ],
-    tags: ["Carbon Design System", "Platform Migration", "Cross-Platform UX", "SaaS Modernization"],
-    demoUrl: "https://www.behance.net/allwinalex",
-    githubUrl: "https://linkedin.com/in/allwin"
+    outcomes: ["Improved accessibility", "Operational consistency across the platform", "Scalable enterprise interaction patterns"],
+    tags: ["Carbon Design System", "Accessibility", "Modernisation"],
   },
   {
     id: "developer-experience",
-    title: "Developer Experience",
-    subtitle: "Kubernetes & GPU Workloads",
-    category: "Enterprise UX",
-    description: "Reimagining enterprise cloud and AI infrastructure management through Carbon Design System principles, operational UX, and scalable workflow architecture.",
-    challenge: "Infrastructure and DevOps teams struggled with highly technical, configuration-heavy provisioning, limited telemetry visibility, and dense admin tables.",
-    solution: "Optimized complex GPU resource allocation andGuided provisioning flows, leveraging Carbon layouts, progressive disclosure, and telemetry visualization.",
-    results: "Drastically reduced RBAC permission confusion and established a highly scalable, developer-aware orchestration visual foundation.",
-    image: "/images/developer-experience-dashboard.png",
-    images: [
-      "/images/developer-experience-dashboard.png",
-      "/images/developer-experience-infra.png",
-      "/images/developer-experience-workloads.png",
-      "/images/developer-experience-monitoring.png"
+    title: "Developer Experience Platform",
+    shortTitle: "Developer Experience",
+    category: "Developer tooling",
+    summary:
+      "Developer-focused operational workflows and platform experiences supporting scalable infrastructure tooling, Kubernetes workloads and operational usability.",
+    cover: { src: "/images/developer-experience-dashboard.png", alt: "Developer experience overview dashboard", caption: "Overview dashboard." },
+    facts: [
+      { label: "Role", value: "UX lead" },
+      { label: "Users", value: "DevOps & platform engineers" },
+      { label: "Focus", value: "Workflow clarity, responsive behaviour" },
+      { label: "Delivery", value: "Implementation collaboration" },
     ],
-    imageNames: [
-      "Overview Dashboard",
-      "Infrastructure Clusters View",
-      "Workloads Management View",
-      "Observability & Monitoring View"
+    sections: [
+      {
+        label: "The focus",
+        title: "Workflow clarity for infrastructure tooling.",
+        body: ["The work focused on workflow clarity, responsive behaviour, enterprise usability and close implementation collaboration for developer-facing operational platforms."],
+        image: { src: "/images/developer-experience-infra.png", alt: "Infrastructure clusters view", caption: "Infrastructure clusters." },
+      },
+      {
+        label: "Workloads",
+        title: "Operational usability at scale.",
+        image: { src: "/images/developer-experience-workloads.png", alt: "Workloads management view", caption: "Workloads management." },
+      },
+      {
+        label: "Observability",
+        title: "Signals in one view.",
+        image: { src: "/images/developer-experience-monitoring.png", alt: "Observability and monitoring view", caption: "Observability & monitoring." },
+      },
     ],
-    tags: ["Kubernetes UX", "GPU Workloads", "Information Architecture", "AI Orchestration"],
-    demoUrl: "https://www.behance.net/allwinalex",
-    githubUrl: "https://linkedin.com/in/allwin"
-  }
+    outcomes: ["Clearer developer workflows", "Responsive enterprise behaviour", "Scalable foundation for infrastructure tooling"],
+    tags: ["Kubernetes", "Developer tooling", "Observability"],
+  },
 ];
+
+export function getProject(id: string) {
+  return projectsData.find((project) => project.id === id);
+}
+
+export function getNextProject(id: string) {
+  const index = projectsData.findIndex((project) => project.id === id);
+  return projectsData[(index + 1) % projectsData.length];
+}

@@ -1,20 +1,61 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { siteConfig } from "./data/site";
+import { projectsData } from "./data/projects";
 import "./globals.css";
 
+const sans = Geist({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
+const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-serif", display: "swap" });
+
+// Runs before first paint: picks the saved art direction (or ?style=…) so nothing flashes.
+const styleInitScript = `(function(){try{var q=new URLSearchParams(location.search).get('style');var s=q==='midnight'||q==='editorial'?q:localStorage.getItem('site-style');if(q)localStorage.setItem('site-style',q);document.documentElement.dataset.style=s==='midnight'?'midnight':'editorial';}catch(e){}})();`;
+
 export const metadata: Metadata = {
-  title: "Allwin Alex | Enterprise Product Designer & UX Lead",
-  description: "Official portfolio of Allwin Alex, a Senior Product Designer with 9+ years of experience designing enterprise SaaS platforms, operational systems, and infrastructure-focused workflows.",
+  metadataBase: new URL(siteConfig.url),
+  title: { default: siteConfig.title, template: `%s | ${siteConfig.name}` },
+  description: siteConfig.description,
+  applicationName: `${siteConfig.name} Portfolio`,
+  authors: [{ name: siteConfig.name, url: siteConfig.url }],
+  creator: siteConfig.name,
+  keywords: ["Allwin Alex", "enterprise product designer", "UX lead", "enterprise UX", "SaaS UX", "infrastructure UX", "cloud orchestration", "AI-assisted UX", "design systems", "Chennai"],
+  alternates: { canonical: "/" },
+  openGraph: { type: "website", url: siteConfig.url, siteName: `${siteConfig.name} Portfolio`, title: siteConfig.title, description: siteConfig.description, locale: "en_US" },
+  twitter: { card: "summary_large_image", title: siteConfig.title, description: siteConfig.description },
+  robots: { index: true, follow: true },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f3f0e8" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0c10" },
+  ],
+};
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: siteConfig.name,
+  jobTitle: siteConfig.role,
+  url: siteConfig.url,
+  email: `mailto:${siteConfig.email}`,
+  worksFor: { "@type": "Organization", name: "Aziro Technologies" },
+  address: { "@type": "PostalAddress", addressLocality: "Chennai", addressCountry: "IN" },
+  sameAs: siteConfig.socials.map((social) => social.href),
+  knowsAbout: ["Enterprise UX", "Infrastructure UX", "AI-assisted UX workflows", "Design systems", "Accessibility"],
+  subjectOf: projectsData.map((project) => ({ "@type": "CreativeWork", name: project.title, url: `${siteConfig.url}/projects/${project.id}` })),
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" data-theme="light" className="h-full antialiased">
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" data-style="editorial" className={`${sans.variable} ${mono.variable} ${serif.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: styleInitScript }} />
+      </head>
+      <body>
+        {children}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }} />
+      </body>
     </html>
   );
 }
-
