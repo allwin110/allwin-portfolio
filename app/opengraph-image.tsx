@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Allwin Alex — Enterprise product designer. Complex systems. Clear decisions.";
+export const alt = "Allwin Alex — Enterprise product designer. Turning complex systems into clear, efficient experiences.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -14,24 +14,26 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          padding: "72px 80px",
-          background: "linear-gradient(125deg, #e6f1ff 0%, #f1efff 58%, #fff1e9 100%)",
-          color: "#152B4B",
-          fontFamily: "sans-serif",
+          padding: "64px 72px",
+          background: "#f3f0e8",
+          color: "#121211",
+          fontFamily: "serif",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 30, fontWeight: 700 }}>
-          <div style={{ width: 14, height: 14, borderRadius: 7, background: "#2A4D88" }} />
-          Allwin Alex · Enterprise product designer
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 24, fontFamily: "monospace", letterSpacing: 2, textTransform: "uppercase", color: "#5d594f" }}>
+          <span>Allwin Alex©</span>
+          <span>Enterprise product designer</span>
         </div>
-        <div style={{ display: "flex", flexDirection: "column", fontSize: 104, fontWeight: 700, letterSpacing: -4, lineHeight: 1 }}>
-          <span>Complex systems.</span>
-          <span style={{ color: "#2A4D88" }}>Clear decisions.</span>
+        <div style={{ display: "flex", flexDirection: "column", fontSize: 108, letterSpacing: -3, lineHeight: 0.95 }}>
+          <span>Turning complex</span>
+          <span style={{ display: "flex", gap: 24 }}>systems into <span style={{ color: "#d9431e", fontStyle: "italic" }}>clear,</span></span>
+          <span>efficient experiences.</span>
         </div>
-        <div style={{ display: "flex", gap: 48, fontSize: 28, color: "#344E70" }}>
-          <span>9+ years in product design</span>
-          <span>Cloud · SaaS · AI platforms</span>
-          <span>UX Lead at Aziro</span>
+        <div style={{ display: "flex", gap: 40, fontSize: 24, fontFamily: "monospace", color: "#5d594f", borderTop: "2px solid #121211", paddingTop: 22 }}>
+          <span>9+ years</span>
+          <span>SaaS · Cloud · Infra</span>
+          <span>AI-assisted UX</span>
+          <span>UX Lead · Aziro</span>
         </div>
       </div>
     ),

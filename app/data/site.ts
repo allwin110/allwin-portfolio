@@ -1,16 +1,22 @@
 export const siteConfig = {
   name: "Allwin Alex",
   url: "https://allwin-portfolio-one.vercel.app",
-  title: "Allwin Alex | Enterprise Product Designer & UX Lead",
+  title: "Allwin Alex | Enterprise Product Designer",
   role: "Enterprise Product Designer",
   description:
-    "Enterprise product designer with 9+ years designing cloud orchestration, SaaS, and AI-assisted platforms. UX Lead at Aziro, based in Chennai, India.",
+    "Enterprise product designer with 9+ years turning complex cloud, SaaS and infrastructure systems into clear, efficient experiences, using AI-assisted UX workflows. UX Lead at Aziro, Chennai.",
   email: "allwin110@live.in",
   location: "Chennai, India",
   resume: "/Allwin_Alex_Resume.pdf",
   socials: [
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/allwin-alex91/", mark: "linkedin" },
-    { label: "Behance", href: "https://www.behance.net/allwinalex", mark: "behance" },
-    { label: "Instagram", href: "https://www.instagram.com/myself_allwin/", mark: "instagram" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/allwin-alex91/" },
+    { label: "Behance", href: "https://www.behance.net/allwinalex" },
   ],
 } as const;
+
+export const styleOptions = [
+  { id: "editorial", label: "Editorial", hint: "Paper, serif, quiet" },
+  { id: "midnight", label: "Midnight", hint: "Dark, grotesk, bold" },
+] as const;
+
+export type StyleId = (typeof styleOptions)[number]["id"];
