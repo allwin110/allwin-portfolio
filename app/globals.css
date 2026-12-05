@@ -751,7 +751,9 @@ html[data-style="dawn"] .case-num { color: var(--focus); }
 
   /* The page surfaces as it scrolls into view: the one scroll pattern */
   @supports (animation-timeline: view()) {
-    [data-reveal] { animation: surface linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+    [data-reveal] { animation: surface linear both; animation-timeline: view(); animation-range: entry 0% entry 160px; }
+    /* A fixed distance, not a share of the viewport: near the foot of the page a tall
+       window runs out of scroll before 30% of cover, and the contact links stayed blurred */
   }
 }
 
