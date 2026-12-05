@@ -1,37 +1,43 @@
-/* Hallmark · shape: kept (index-first portfolio) · genre: modern-minimal · theme: brand (Editorial and Midnight, the owner's two directions) · redesign: full · job: hire · hero: Split (/) · nav: wordmark, four links, a style switch and the résumé · footer: one line with name, role and back to top · signature: the Cloud Orchestration screenshots, set large as the featured case
+/* Hallmark · shape: kept (index-first portfolio) · genre: editorial · theme: brutal (dealt 2/3, seed portfolio-enterprise-lead-who-6cd4·cd6c4efd·2026-12-05·r0; Editorial only, paper hue turned cool at the owner's request; Midnight stays the owner's brand) · posture: committed · redesign: full · job: hire · hero: Split (/) · nav: wordmark, four links, a style switch and the résumé · footer: one line with name, role and back to top · signature: the Cloud Orchestration screenshots, set large as the featured case
  * axes: kept · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, the first screen leads with the portrait, not the work; the featured case sits straight under the fold at full width */
 /* Hallmark · waive 42 · a wordmark, four anchors, a two-way style switch and the résumé · the style switch is the site's own control, kept on purpose */
 /* Hallmark · dropped onPointerEnter, onPointerLeave, onPointerMove · the cursor-following preview is gone; every cover now sits still in its row */
+/* Hallmark · dismissed F4 · Brutal's control pair: an ink button beside a 3px ruled paper button; in Midnight the second action is a text link */
 /* Hallmark · dismissed F15 · the about columns and case lists share the one 24px gap; the remaining 32px and 96px values are section spacing, not column gaps */
 /* Unslop pass (heydamir/unslop, CC BY 4.0) · product: a portfolio for an enterprise UX lead · character: exact, calm, a little warm · world: paper specs and night-shift consoles · moment: the real product screenshots · signature: the two-way style switch */
 
 /* ---------- Tokens ---------- */
 :root {
   color-scheme: light;
-  /* Editorial: cool proof paper, blue-black ink, one cobalt */
-  --bg: #eef1f3;
-  --bg-2: #e2e7eb;
-  --surface: #f8fafb;
-  --ink: #131a22;
-  --muted: #56616c;
-  --accent: #2048c8;
-  --on-accent: #ffffff;
-  --on-ink: #eef1f3;
-  --line: color-mix(in srgb, var(--ink) 12%, transparent);
-  --line-strong: color-mix(in srgb, var(--ink) 80%, transparent);
-  --shadow: 0 24px 48px -32px color-mix(in srgb, var(--ink) 40%, transparent);
-  --header-bg: color-mix(in srgb, var(--bg) 84%, transparent);
+  /* Editorial is Hallmark's Brutal theme: near-white poster stock (tinted cool at the owner's
+     request), near-black ink drawn as 3px rules, boxed cells, Libre Franklin 900 capitals,
+     zero radius, and one acid yellow that only ever fills under ink. */
+  --bg: oklch(97.5% 0.006 250);
+  --bg-2: oklch(94% 0.007 250);
+  --surface: oklch(97.5% 0.006 250);
+  --ink: oklch(16% 0.012 250);
+  --muted: oklch(42% 0.012 250);
+  --accent: oklch(90% 0.19 105);
+  --on-accent: oklch(16% 0.012 250);
+  --on-ink: oklch(97.5% 0.006 250);
+  --focus: oklch(48% 0.1 110);
+  --line: color-mix(in srgb, var(--ink) 20%, transparent);
+  --line-strong: var(--ink);
+  --shadow: none;
+  --header-bg: var(--bg);
+  --rule-bar: 3px;
+  --rule-hair: 1px;
 
-  --font-body: var(--font-sans), "Helvetica Neue", Arial, sans-serif;
-  --font-display: var(--font-serif), "Times New Roman", serif;
-  --display-weight: 400;
-  --display-track: -0.02em;
-  --display-leading: 0.95;
+  --font-body: var(--font-franklin), "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-franklin), "Helvetica Neue", Arial, sans-serif;
+  --display-weight: 900;
+  --display-track: -0.03em;
+  --display-leading: 1;
 
-  --radius-control: 4px;
-  --radius-card: 6px;
-  --radius-thumb: 4px;
+  --radius-control: 0px;
+  --radius-card: 0px;
+  --radius-thumb: 0px;
 
   --container: 1440px;
   --gutter: clamp(20px, 4vw, 48px);
@@ -51,6 +57,9 @@
 
 html[data-style="midnight"] {
   color-scheme: dark;
+  --font-body: var(--font-sans), "Helvetica Neue", Arial, sans-serif;
+  --focus: var(--night-accent);
+  --rule-bar: 1px;
   --bg: var(--night-bg);
   --bg-2: var(--night-bg-2);
   --surface: var(--night-surface);
@@ -110,7 +119,7 @@ button:disabled { cursor: not-allowed; opacity: 0.5; }
 ::selection { background: var(--accent); color: var(--on-accent); }
 
 a:focus-visible,
-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: var(--radius-control); transition: none; }
+button:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; border-radius: var(--radius-control); transition: none; }
 
 .skip-link {
   position: fixed;
@@ -200,7 +209,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; bo
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
-.wordmark { font-weight: 600; letter-spacing: -0.01em; }
+.wordmark { font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
 .header-nav { display: flex; gap: 32px; font-size: 15px; }
 .header-tools { display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
 
@@ -584,11 +593,230 @@ html[data-style="midnight"] .case-figure-img { border-color: var(--surface); }
 .not-found h1 { font-family: var(--font-display); font-size: clamp(48px, 8vw, 128px); font-weight: var(--display-weight); letter-spacing: var(--display-track); line-height: 0.95; }
 .not-found p { color: var(--muted); }
 
-/* ---------- Motion: one entrance on load, nothing that loops ---------- */
+/* ==========================================================================
+   Editorial = Brutal (Hallmark theme). The grid is drawn, not implied: cells
+   share one 3px rule, a number or a word set big inside a box is the ornament,
+   the yellow only ever fills under ink, and state flips in one frame.
+   ========================================================================== */
+[data-style="editorial"] body { font-size: 17px; line-height: 1.5; }
+
+/* Heads: 900 capitals. Item titles and controls: 700, sentence case. */
+[data-style="editorial"] :is(.hero-title, .section-title, .contact-title, .case-title, .case-outcomes h2, .next-title, .not-found h1, .metrics dd, .mobile-menu a, .wordmark) {
+  text-transform: uppercase;
+}
+[data-style="editorial"] :is(.featured-copy h3, .work-title, .capabilities li, .case-lead, .case-outcomes > ul li, .quote p, .narrative h3) {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+[data-style="editorial"] .wordmark { font-weight: 900; letter-spacing: -0.02em; }
+
+/* Controls: the pair, an ink button beside a ruled paper button; hover inverts in one frame */
+[data-style="editorial"] .btn,
+[data-style="editorial"] .btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 24px;
+  border: var(--rule-bar) solid var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+  transition: none;
+}
+[data-style="editorial"] .btn { background: var(--ink); color: var(--on-ink); }
+[data-style="editorial"] .btn:hover { background: var(--bg); color: var(--ink); }
+[data-style="editorial"] .btn-secondary { background: var(--bg); color: var(--ink); }
+[data-style="editorial"] .btn-secondary:hover { background: var(--ink); color: var(--on-ink); }
+
+/* Links are ink, underlined; hover fills yellow under the ink */
+[data-style="editorial"] :is(.text-link, .contact-links a, .crumbs a, .site-footer a) {
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  transition: none;
+}
+[data-style="editorial"] :is(.text-link, .contact-links a, .crumbs a, .site-footer a, .header-nav a):hover,
+[data-style="editorial"] .featured:hover .text-link { background: var(--accent); color: var(--on-accent); }
+[data-style="editorial"] .btn-secondary.text-link:hover { background: var(--ink); color: var(--on-ink); }
+
+/* Header: a 3px rule, the nav as ruled cells */
+[data-style="editorial"] .site-header { padding-block: 0; border-bottom: var(--rule-bar) solid var(--ink); backdrop-filter: none; -webkit-backdrop-filter: none; }
+[data-style="editorial"] .header-nav { gap: 0; align-self: stretch; }
+[data-style="editorial"] .header-nav a { display: flex; align-items: center; padding: 0 20px; border-left: var(--rule-bar) solid var(--ink); font-weight: 700; text-decoration: none; }
+[data-style="editorial"] .header-nav a:last-child { border-right: var(--rule-bar) solid var(--ink); }
+[data-style="editorial"] .style-switch { padding: 0; border: var(--rule-bar) solid var(--ink); }
+[data-style="editorial"] .style-switch button { min-height: 34px; font-weight: 700; transition: none; }
+[data-style="editorial"] .style-switch button + button { border-left: var(--rule-bar) solid var(--ink); }
+[data-style="editorial"] .header-cta { min-height: 40px; border: var(--rule-bar) solid var(--ink); background: var(--ink); color: var(--on-ink); font-weight: 700; transition: none; }
+[data-style="editorial"] .header-cta:hover { background: var(--bg); color: var(--ink); }
+[data-style="editorial"] .menu-button { font-weight: 700; }
+[data-style="editorial"] .menu-button:hover,
+[data-style="editorial"] .mobile-menu a:hover { background: var(--accent); color: var(--on-accent); }
+[data-style="editorial"] .mobile-menu a { border-bottom: var(--rule-bar) solid var(--ink); }
+
+/* Hero: two cells sharing one frame, the head on paper, the portrait flush and printed hard */
+[data-style="editorial"] .hero { align-items: stretch; gap: 0; padding-top: 96px; padding-bottom: 48px; }
+[data-style="editorial"] .hero-copy {
+  align-content: end;
+  gap: 32px;
+  padding: clamp(24px, 4vw, 56px);
+  border: var(--rule-bar) solid var(--ink);
+}
+[data-style="editorial"] .hero-title { font-size: clamp(40px, 5.4vw, 96px); line-height: 1; }
+[data-style="editorial"] .hero-intro { color: var(--ink); font-size: clamp(18px, 1.6vw, 22px); }
+[data-style="editorial"] .hero-actions { gap: 12px; }
+[data-style="editorial"] .hero-portrait {
+  max-height: none;
+  border: var(--rule-bar) solid var(--ink);
+  border-left: 0;
+  background: var(--ink);
+  color: var(--on-ink);
+}
+[data-style="editorial"] .portrait-editorial { filter: grayscale(1) contrast(1.3); mix-blend-mode: normal; }
+
+/* Capabilities: a paper-2 band ruled top and bottom */
+[data-style="editorial"] .capabilities { border-block: var(--rule-bar) solid var(--ink); background: var(--bg-2); }
+[data-style="editorial"] .capabilities ul { gap: 4px 32px; }
+[data-style="editorial"] .capabilities li { font-size: clamp(18px, 1.8vw, 24px); }
+[data-style="editorial"] .capabilities li:nth-child(even) { color: var(--ink); }
+
+/* Impact: cells as a bento, one ink lead cell twice the size */
+[data-style="editorial"] .metrics {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  border: var(--rule-bar) solid var(--ink);
+}
+[data-style="editorial"] .metrics > div {
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 200px;
+  margin: calc(var(--rule-bar) * -1) 0 0 calc(var(--rule-bar) * -1);
+  padding: 20px 24px;
+  border: var(--rule-bar) solid var(--ink);
+}
+[data-style="editorial"] .metrics > div:first-child { grid-row: span 2; background: var(--ink); color: var(--on-ink); }
+[data-style="editorial"] .metrics > div:first-child dt { color: var(--on-ink); }
+[data-style="editorial"] .metrics > div:first-child dd { font-size: clamp(96px, 14vw, 240px); }
+[data-style="editorial"] .metrics > div:last-child { grid-column: span 2; }
+[data-style="editorial"] .metrics dt { color: var(--ink); font-size: 16px; }
+
+/* Featured: the screenshot flush in a ruled frame beside its copy cell */
+[data-style="editorial"] .featured { gap: 0; align-items: stretch; border: var(--rule-bar) solid var(--ink); }
+[data-style="editorial"] .featured-img { height: 100%; aspect-ratio: 16 / 10; outline: 0; border-right: var(--rule-bar) solid var(--ink); }
+[data-style="editorial"] .featured-copy { align-content: end; padding: clamp(20px, 3vw, 40px); }
+[data-style="editorial"] .featured:hover .featured-copy { background: var(--bg-2); }
+[data-style="editorial"] .tags { color: var(--ink); }
+
+/* Work index: a boxed table, the index number in 900, the hovered row fills yellow */
+[data-style="editorial"] .work-index ol { counter-reset: work 1; border: var(--rule-bar) solid var(--ink); }
+[data-style="editorial"] .work-index li { counter-increment: work; border-bottom: var(--rule-hair) solid var(--ink); }
+[data-style="editorial"] .work-index li:last-child { border-bottom: 0; }
+[data-style="editorial"] .work-row {
+  grid-template-columns: 96px 176px minmax(0, 1fr) minmax(0, 320px);
+  grid-template-areas: "num thumb title meta" "num thumb title summary";
+  padding: 16px 24px 16px 0;
+}
+[data-style="editorial"] .work-row::before {
+  grid-area: num;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: var(--rule-hair) solid var(--ink);
+  font-size: clamp(32px, 3vw, 48px);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  content: counter(work, decimal-leading-zero);
+}
+[data-style="editorial"] .work-thumb { outline: var(--rule-hair) solid var(--ink); }
+[data-style="editorial"] .work-thumb img { filter: grayscale(1) contrast(1.15); }
+[data-style="editorial"] .work-title { font-size: clamp(24px, 2.8vw, 40px); line-height: 1.05; transition: none; }
+[data-style="editorial"] .work-meta,
+[data-style="editorial"] .work-summary { color: var(--ink); }
+[data-style="editorial"] .work-row:hover { background: var(--accent); color: var(--on-accent); }
+[data-style="editorial"] .work-row:hover .work-title { color: var(--on-accent); }
+[data-style="editorial"] .work-row:hover .work-thumb img { filter: none; }
+
+[data-style="editorial"] .also ul { border-top: var(--rule-bar) solid var(--ink); }
+[data-style="editorial"] .also li { border-bottom: var(--rule-hair) solid var(--ink); }
+[data-style="editorial"] .also strong { font-weight: 700; }
+[data-style="editorial"] .also span { color: var(--ink); }
+
+/* Process: a ruled paper-2 band; the stages a boxed table with the current row filled */
+[data-style="editorial"] .process { border-block: var(--rule-bar) solid var(--ink); }
+[data-style="editorial"] .evolution { gap: 0; border: var(--rule-bar) solid var(--ink); background: var(--bg); }
+[data-style="editorial"] .evolution li { border: 0; border-bottom: var(--rule-hair) solid var(--ink); }
+[data-style="editorial"] .evolution li:last-child { border-bottom: 0; }
+[data-style="editorial"] .evolution li[data-current="true"] { background: var(--accent); color: var(--on-accent); }
+[data-style="editorial"] .evolution li[data-current="true"] .evo-name,
+[data-style="editorial"] .evolution li[data-current="true"] .evo-note { color: var(--on-accent); }
+[data-style="editorial"] .evo-name { font-weight: 700; }
+[data-style="editorial"] .evo-note { color: var(--ink); }
+[data-style="editorial"] .practices { gap: 0; border: var(--rule-bar) solid var(--ink); background: var(--bg); }
+[data-style="editorial"] .practices li { margin: calc(var(--rule-bar) * -1) 0 0 calc(var(--rule-bar) * -1); padding: 20px; border: var(--rule-bar) solid var(--ink); }
+[data-style="editorial"] .practices li::before { color: var(--ink); font-size: 40px; font-weight: 900; letter-spacing: -0.03em; line-height: 1; }
+[data-style="editorial"] .practices h3 { font-weight: 700; }
+[data-style="editorial"] .practices p { color: var(--ink); }
+[data-style="editorial"] .benefits { gap: 0; border: var(--rule-bar) solid var(--ink); background: var(--bg); }
+[data-style="editorial"] .benefits > div { padding: 24px; }
+[data-style="editorial"] .benefits > div + div { border-left: var(--rule-bar) solid var(--ink); }
+[data-style="editorial"] .benefits li { border-top: var(--rule-hair) solid var(--ink); }
+[data-style="editorial"] :is(.benefits h3, .mini-head, .also h3, .narrative h3) { color: var(--ink); font-weight: 700; }
+
+/* About: the quote as a statement on a 3px rule; the timeline as cells */
+[data-style="editorial"] .quote { padding-top: 24px; border-top: var(--rule-bar) solid var(--ink); }
+[data-style="editorial"] .quote p { max-width: 32ch; font-size: clamp(28px, 3.6vw, 56px); line-height: 1.1; }
+[data-style="editorial"] .narrative { gap: 0; border: var(--rule-bar) solid var(--ink); }
+[data-style="editorial"] .narrative li { margin: 0 0 0 calc(var(--rule-bar) * -1); padding: 20px; border: 0; border-left: var(--rule-bar) solid var(--ink); }
+[data-style="editorial"] .narrative li:nth-child(3) { background: var(--ink); color: var(--on-ink); }
+[data-style="editorial"] .narrative li:nth-child(3) :is(h3, p) { color: var(--on-ink); }
+[data-style="editorial"] .narrative h3 { font-size: 28px; font-weight: 900; text-transform: uppercase; letter-spacing: -0.03em; }
+[data-style="editorial"] .narrative p:last-child { color: var(--ink); }
+[data-style="editorial"] :is(.pill-list li, .toolkit > div) { border-top: var(--rule-hair) solid var(--ink); }
+[data-style="editorial"] :is(.pill-list, .toolkit) { border-bottom: var(--rule-bar) solid var(--ink); }
+[data-style="editorial"] .mini-head { padding-bottom: 12px; border-bottom: var(--rule-bar) solid var(--ink); margin-bottom: 0; }
+[data-style="editorial"] .toolkit dt { color: var(--muted); }
+
+/* Contact: an ink band with paper text */
+[data-style="editorial"] .contact { border-top: 0; background: var(--ink); color: var(--on-ink); }
+[data-style="editorial"] .contact-title { font-size: clamp(48px, 9vw, 160px); line-height: 1; }
+[data-style="editorial"] .contact-title a:hover { background: var(--accent); color: var(--on-accent); }
+[data-style="editorial"] .contact-links a { font-weight: 700; }
+[data-style="editorial"] .site-footer { border-top: var(--rule-bar) solid var(--ink); color: var(--ink); }
+
+/* Case study */
+[data-style="editorial"] .case-title { font-size: clamp(44px, 7vw, 120px); }
+[data-style="editorial"] .case-summary,
+[data-style="editorial"] .case-meta,
+[data-style="editorial"] .case-metric { color: var(--ink); }
+[data-style="editorial"] .case-metric strong { font-weight: 900; }
+[data-style="editorial"] .case-cover-img { outline: 0; border: var(--rule-bar) solid var(--ink); }
+[data-style="editorial"] .case-facts { gap: 0; border: var(--rule-bar) solid var(--ink); }
+[data-style="editorial"] .case-facts > div { padding: 16px 20px; border-top: 0; }
+[data-style="editorial"] .case-facts > div + div { border-left: var(--rule-bar) solid var(--ink); }
+[data-style="editorial"] .case-facts dt { color: var(--muted); }
+[data-style="editorial"] .case-section { border-bottom: 0; }
+[data-style="editorial"] .case-text { padding-top: 24px; border-top: var(--rule-bar) solid var(--ink); }
+[data-style="editorial"] .case-text h2 { padding-top: 0; color: var(--ink); font-size: 20px; font-weight: 900; text-transform: uppercase; letter-spacing: -0.02em; }
+[data-style="editorial"] .case-lead { font-size: clamp(28px, 3.4vw, 48px); line-height: 1.08; }
+[data-style="editorial"] .case-text p:not(.case-lead) { color: var(--ink); }
+[data-style="editorial"] .case-list li { border-top: var(--rule-hair) solid var(--ink); }
+[data-style="editorial"] .case-figure-img { border: var(--rule-bar) solid var(--ink); }
+[data-style="editorial"] .case-outcomes > ul li { border-top: var(--rule-hair) solid var(--ink); }
+[data-style="editorial"] .case-outcomes > ul { border-bottom: var(--rule-bar) solid var(--ink); }
+[data-style="editorial"] .case-learnings { border: var(--rule-bar) solid var(--ink); background: var(--bg); }
+[data-style="editorial"] .case-learnings h3 { color: var(--ink); font-weight: 700; }
+[data-style="editorial"] .next-case { border-top: var(--rule-bar) solid var(--ink); transition: none; }
+[data-style="editorial"] .next-label { color: var(--ink); transition: none; }
+[data-style="editorial"] .next-title { line-height: 1; }
+[data-style="editorial"] .not-found p { color: var(--ink); }
+
+/* ---------- Motion: one entrance on load (Midnight only), nothing that loops ---------- */
 @keyframes enter { from { opacity: 0; translate: 0 12px; } }
 
 @media (prefers-reduced-motion: no-preference) {
-  [data-enter] { animation: enter 0.6s var(--ease) calc(var(--d, 0) * 60ms + 60ms) both; }
+  /* Brutal keeps still: nothing glides in Editorial. */
+  [data-style="midnight"] [data-enter] { animation: enter 0.6s var(--ease) calc(var(--d, 0) * 60ms + 60ms) both; }
 }
 
 /* Style switch: one cross-fade. Navigation: the cover moves into the case study. */
@@ -644,4 +872,37 @@ html.style-transition::view-transition-new(root) { animation-duration: 0.4s; ani
   .header-cta { display: none; }
   .style-switch button { padding: 0 8px; font-size: 13px; }
   .practices, .narrative, .metrics { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- Editorial (Brutal) on small screens ---------- */
+@media (max-width: 1100px) {
+  [data-style="editorial"] .narrative li:nth-child(n + 3) { border-top: var(--rule-bar) solid var(--ink); }
+  [data-style="editorial"] .narrative li:nth-child(odd) { border-left: 0; margin-left: 0; }
+}
+
+@media (max-width: 900px) {
+  [data-style="editorial"] .hero { padding-top: 88px; }
+  [data-style="editorial"] .hero-title { font-size: clamp(28px, 8.6vw, 56px); }
+  [data-style="editorial"] .hero-portrait { width: 100%; margin-top: 0; border-left: var(--rule-bar) solid var(--ink); border-top: 0; }
+  [data-style="editorial"] .metrics { grid-template-columns: minmax(0, 1fr); }
+  [data-style="editorial"] .metrics > div:first-child { grid-row: auto; }
+  [data-style="editorial"] .metrics > div:last-child { grid-column: auto; }
+  [data-style="editorial"] .metrics > div { min-height: 0; margin-left: 0; border-left: 0; border-right: 0; }
+  [data-style="editorial"] .featured-img { border-right: 0; border-bottom: var(--rule-bar) solid var(--ink); }
+  [data-style="editorial"] .work-row {
+    grid-template-columns: 56px minmax(0, 1fr);
+    grid-template-areas: "num thumb" "num title" "num meta" "num summary";
+    padding: 0 16px 16px 0;
+  }
+  [data-style="editorial"] .work-row > :not(.work-thumb) { margin-left: 16px; }
+  [data-style="editorial"] .work-thumb { margin-left: 0; border-right: 0; }
+  [data-style="editorial"] .benefits > div + div { border-left: 0; border-top: var(--rule-bar) solid var(--ink); }
+  [data-style="editorial"] .case-facts > div:nth-child(odd) { border-left: 0; }
+  [data-style="editorial"] .case-facts > div:nth-child(n + 3) { border-top: var(--rule-bar) solid var(--ink); }
+}
+
+@media (max-width: 560px) {
+  [data-style="editorial"] .narrative li { margin-left: 0; border-left: 0; }
+  [data-style="editorial"] .narrative li + li { border-top: var(--rule-bar) solid var(--ink); }
+  [data-style="editorial"] .practices li { margin-left: 0; }
 }

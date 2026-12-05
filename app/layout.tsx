@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Geist, Geist_Mono, Libre_Franklin } from "next/font/google";
 import { siteConfig } from "./data/site";
 import { projectsData } from "./data/projects";
 import "./globals.css";
 
 const sans = Geist({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
-const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-serif", display: "swap" });
+// Editorial (Hallmark's Brutal theme) sets everything in Libre Franklin at 400, 700 and 900.
+const franklin = Libre_Franklin({ subsets: ["latin"], weight: ["400", "700", "900"], variable: "--font-franklin", display: "swap" });
 
 // Runs before first paint: picks the saved art direction (or ?style=…) so nothing flashes.
 const styleInitScript = `(function(){try{var q=new URLSearchParams(location.search).get('style');var s=q==='midnight'||q==='editorial'?q:localStorage.getItem('site-style');if(q)localStorage.setItem('site-style',q);document.documentElement.dataset.style=s==='midnight'?'midnight':'editorial';}catch(e){}})();`;
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#eef1f3" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f7f9" },
     { media: "(prefers-color-scheme: dark)", color: "#0b0c10" },
   ],
 };
@@ -48,7 +49,7 @@ const personJsonLd = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" data-style="editorial" className={`${sans.variable} ${mono.variable} ${serif.variable}`} suppressHydrationWarning>
+    <html lang="en" data-style="editorial" className={`${sans.variable} ${mono.variable} ${franklin.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: styleInitScript }} />
       </head>

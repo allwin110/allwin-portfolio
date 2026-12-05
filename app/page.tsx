@@ -26,7 +26,7 @@ export default function Home() {
             <p className="hero-intro" data-enter style={{ "--d": 3 } as CSSProperties}>{hero.intro}</p>
             <div className="hero-actions" data-enter style={{ "--d": 4 } as CSSProperties}>
               <a className="btn btn-primary" href="#work">See the work</a>
-              <a className="text-link" href={`mailto:${siteConfig.email}`}>Get in touch</a>
+              <a className="text-link btn-secondary" href={`mailto:${siteConfig.email}`}>Get in touch</a>
             </div>
           </div>
           <figure className="hero-portrait">
