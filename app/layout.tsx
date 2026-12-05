@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Libre_Franklin } from "next/font/google";
+import { Bricolage_Grotesque, Geist, Geist_Mono, Libre_Franklin } from "next/font/google";
 import { siteConfig } from "./data/site";
 import { projectsData } from "./data/projects";
 import "./globals.css";
@@ -8,9 +8,11 @@ const sans = Geist({ subsets: ["latin"], variable: "--font-sans", display: "swap
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 // Editorial (Hallmark's Brutal theme) sets everything in Libre Franklin at 400, 700 and 900.
 const franklin = Libre_Franklin({ subsets: ["latin"], weight: ["400", "700", "900"], variable: "--font-franklin", display: "swap" });
+// Glass sets its display type in Bricolage Grotesque, a grotesk with enough character to carry maximalism.
+const bricolage = Bricolage_Grotesque({ subsets: ["latin"], weight: "variable", axes: ["opsz", "wdth"], variable: "--font-bricolage", display: "swap" });
 
 // Runs before first paint: picks the saved art direction (or ?style=…) so nothing flashes.
-const styleInitScript = `(function(){try{var q=new URLSearchParams(location.search).get('style');var s=q==='midnight'||q==='editorial'?q:localStorage.getItem('site-style');if(q)localStorage.setItem('site-style',q);document.documentElement.dataset.style=s==='midnight'?'midnight':'editorial';}catch(e){}})();`;
+const styleInitScript = `(function(){try{var q=new URLSearchParams(location.search).get('style');var ok=['editorial','midnight','glass'];var s=ok.indexOf(q)>-1?q:localStorage.getItem('site-style');if(ok.indexOf(q)>-1)localStorage.setItem('site-style',q);document.documentElement.dataset.style=ok.indexOf(s)>-1?s:'editorial';}catch(e){}})();`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -49,7 +51,7 @@ const personJsonLd = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" data-style="editorial" className={`${sans.variable} ${mono.variable} ${franklin.variable}`} suppressHydrationWarning>
+    <html lang="en" data-style="editorial" className={`${sans.variable} ${mono.variable} ${franklin.variable} ${bricolage.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: styleInitScript }} />
       </head>

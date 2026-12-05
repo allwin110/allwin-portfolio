@@ -2,7 +2,7 @@
 
 import { useCallback, useSyncExternalStore } from 'react';
 import { flushSync } from 'react-dom';
-import type { StyleId } from '@/app/data/site';
+import { styleOptions, type StyleId } from '@/app/data/site';
 
 const listeners = new Set<() => void>();
 
@@ -12,7 +12,8 @@ function subscribe(listener: () => void) {
 }
 
 function getSnapshot(): StyleId {
-  return document.documentElement.dataset.style === 'midnight' ? 'midnight' : 'editorial';
+  const current = document.documentElement.dataset.style;
+  return styleOptions.find((option) => option.id === current)?.id ?? 'editorial';
 }
 
 function getServerSnapshot(): StyleId {
