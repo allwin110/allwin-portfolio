@@ -1,21 +1,26 @@
-import { ViewTransition, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
-import { WorkIndex } from "@/components/work-index";
+import { WorkTour } from "@/components/work-tour";
 import { alsoWork, capabilities, differentiators, hero, metrics, narrative, quote, toolkit, workflow } from "./data/content";
 import { projectsData } from "./data/projects";
 import { siteConfig } from "./data/site";
 
+const tones = ["past", "past", "now", "next"] as const;
+
 export default function Home() {
-  const [featured, ...rest] = projectsData;
+  const [years, ...figures] = metrics;
+  const next = narrative[narrative.length - 1];
+  // Sentence case inside the line, but acronyms such as "AI" keep their capitals.
+  const categories = projectsData.map(({ category }) => (/^[A-Z]{2}/.test(category) ? category : category[0].toLowerCase() + category.slice(1)));
+  const categoryLine = `${categories.slice(0, -1).join(", ")} and ${categories.at(-1)}`;
 
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
       <SiteHeader />
       <main id="main">
-        {/* Hero: the headline, one sentence and the actions, beside the portrait */}
+        {/* Hero: the head on slate; beside it the portrait, with the record in glass laid over it */}
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-copy">
             <h1 id="hero-title" className="hero-title">
@@ -25,53 +30,54 @@ export default function Home() {
             </h1>
             <p className="hero-intro" data-enter style={{ "--d": 3 } as CSSProperties}>{hero.intro}</p>
             <div className="hero-actions" data-enter style={{ "--d": 4 } as CSSProperties}>
-              <a className="btn btn-primary" href="#work">See the work</a>
-              <a className="text-link btn-secondary" href="#contact">Get in touch</a>
+              <a className="btn" href="#work">See the work</a>
+              <a className="btn btn-ghost" href="#contact">Get in touch</a>
             </div>
           </div>
-          <figure className="hero-portrait">
-            <Image className="portrait portrait-editorial" src="/images/allwin-hero-dark-cutout.png" alt="Portrait of Allwin Alex" fill priority sizes="(max-width: 900px) 70vw, 30vw" />
-          </figure>
+
+          <div className="hero-stage">
+            <figure className="hero-portrait" data-enter style={{ "--d": 2 } as CSSProperties}>
+              <Image src="/images/allwin-hero-dark-cutout.png" alt="Portrait of Allwin Alex" fill priority sizes="(max-width: 900px) 92vw, 44vw" />
+            </figure>
+
+            <aside className="hero-pane glass" aria-label="At a glance" data-enter style={{ "--d": 5 } as CSSProperties}>
+              <header className="pane-head">
+                <div>
+                  <p className="pane-title">{hero.role}</p>
+                  <p className="pane-sub">{siteConfig.location}</p>
+                </div>
+                <span className="chip">{years.value} years</span>
+              </header>
+              <ul className="pane-rows">
+                {figures.map((metric, index) => (
+                  <li key={metric.label} data-enter style={{ "--d": index + 6 } as CSSProperties}>
+                    <span className="row-label">{metric.label}</span>
+                    <span className="row-figure">{metric.value}</span>
+                  </li>
+                ))}
+              </ul>
+              <a className="pane-strip" href="#about">
+                <span className="dot dot-open" aria-hidden="true" />
+                <span>Next: {next.title}</span>
+                <span className="strip-go">Read on</span>
+              </a>
+            </aside>
+          </div>
         </section>
 
-        {/* Capabilities, set as a still line rather than a loop */}
-        <section className="capabilities" aria-label="Capabilities">
+        {/* Capabilities, as quiet chips */}
+        <section className="capabilities" aria-label="Capabilities" data-reveal>
           <ul>{capabilities.map((item) => <li key={item}>{item}</li>)}</ul>
         </section>
 
-        {/* Impact */}
-        <section className="impact section" aria-label="Impact in numbers">
-          <dl className="metrics">
-            {metrics.map((metric) => (
-              <div key={metric.label}>
-                <dt>{metric.label}</dt>
-                <dd>{metric.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-
-        {/* Work */}
+        {/* Work: a ruled list beside one glass pane */}
         <section className="work section" id="work" aria-labelledby="work-title">
-          <h2 id="work-title" className="section-title" data-reveal>Selected work</h2>
+          <header className="section-head" data-reveal>
+            <h2 id="work-title" className="section-title">Selected work.</h2>
+            <p className="lede">Four case studies in {categoryLine}.</p>
+          </header>
 
-          <Link href={`/projects/${featured.id}`} className="featured" data-reveal>
-            <div className="featured-media">
-              <ViewTransition name={`cover-${featured.id}`} share="cover-morph">
-                <span className="featured-img">
-                  <Image src={featured.cover.src} alt={featured.cover.alt} fill sizes="(max-width: 900px) 94vw, 62vw" />
-                </span>
-              </ViewTransition>
-            </div>
-            <div className="featured-copy">
-              <h3>{featured.title}</h3>
-              <p>{featured.summary}</p>
-              <ul className="tags">{featured.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>
-              <span className="text-link">Read the case study</span>
-            </div>
-          </Link>
-
-          <WorkIndex items={rest.map(({ id, title, category, summary, cover, metric, tags }) => ({ id, title, category, summary, cover, metric, tags }))} />
+          <WorkTour items={projectsData.map(({ id, title, category, summary, cover, metric }) => ({ id, title, category, summary, cover, metric }))} />
 
           <div className="also" data-reveal>
             <h3>Also</h3>
@@ -86,16 +92,17 @@ export default function Home() {
         {/* Process */}
         <section className="process section" id="process" aria-labelledby="process-title">
           <header className="section-head" data-reveal>
-            <h2 id="process-title" className="section-title">From PRD to production</h2>
+            <h2 id="process-title" className="section-title">From PRD to production.</h2>
             <p className="lede">{workflow.intro}</p>
           </header>
 
-          <ol className="evolution" data-reveal>
+          <ol className="stages" data-reveal>
             {workflow.stages.map((stage, index) => (
-              <li key={stage.name} data-current={index === workflow.stages.length - 1}>
-                <strong className="evo-name">{stage.name}</strong>
-                <p className="evo-flow">{stage.flow.join(", then ")}</p>
-                <p className="evo-note">{stage.note}</p>
+              <li key={stage.name} data-current={index === workflow.stages.length - 1 || undefined}>
+                {index === workflow.stages.length - 1 && <span className="dot" aria-hidden="true" />}
+                <strong className="stage-name">{stage.name}</strong>
+                <p className="stage-flow">{stage.flow.join(", then ")}</p>
+                <p className="stage-note">{stage.note}</p>
               </li>
             ))}
           </ol>
@@ -110,25 +117,25 @@ export default function Home() {
           </ol>
 
           <div className="benefits" data-reveal>
-            <div><h3>For UX</h3><ul>{workflow.benefits.ux.map((item) => <li key={item}>{item}</li>)}</ul></div>
-            <div><h3>For engineering</h3><ul>{workflow.benefits.engineering.map((item) => <li key={item}>{item}</li>)}</ul></div>
+            <div className="card"><h3>For UX</h3><ul>{workflow.benefits.ux.map((item) => <li key={item}>{item}</li>)}</ul></div>
+            <div className="card"><h3>For engineering</h3><ul>{workflow.benefits.engineering.map((item) => <li key={item}>{item}</li>)}</ul></div>
           </div>
         </section>
 
         {/* About */}
         <section className="about section" id="about" aria-labelledby="about-title">
-          <h2 id="about-title" className="section-title" data-reveal>Designing for operational clarity</h2>
+          <h2 id="about-title" className="section-title" data-reveal>Designing for operational clarity.</h2>
 
           <blockquote className="quote" data-reveal>
             <p>“{quote}”</p>
             <footer>Allwin Alex, {hero.role}</footer>
           </blockquote>
 
-          <ol className="narrative" data-reveal>
-            {narrative.map((item) => (
-              <li key={item.phase}>
+          <ol className="timeline" data-reveal>
+            {narrative.map((item, index) => (
+              <li key={item.phase} data-tone={tones[index]}>
                 <h3>{item.phase}</h3>
-                <p className="narrative-title">{item.title}</p>
+                <p className="timeline-title">{item.title}</p>
                 <p>{item.body}</p>
               </li>
             ))}
@@ -137,7 +144,7 @@ export default function Home() {
           <div className="about-grid" data-reveal>
             <div>
               <h3 className="mini-head">What sets the work apart</h3>
-              <ul className="pill-list">{differentiators.map((item) => <li key={item}>{item}</li>)}</ul>
+              <ul className="ruled">{differentiators.map((item) => <li key={item}>{item}</li>)}</ul>
             </div>
             <div>
               <h3 className="mini-head">Toolkit</h3>
@@ -150,17 +157,18 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Contact */}
+        {/* Contact: the address and its button share one pill of glass */}
         <section className="contact section" id="contact" aria-labelledby="contact-title">
-          <h2 id="contact-title" className="contact-title">
-            <a href={`mailto:${siteConfig.email}`}>Let’s make it clear</a>
-          </h2>
-          <ul className="contact-links">
-            <li><a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></li>
+          <h2 id="contact-title" className="contact-title" data-reveal>Let’s make it clear.</h2>
+          <a className="mail-pill glass" href={`mailto:${siteConfig.email}`} data-reveal>
+            <span className="mail-address">{siteConfig.email}</span>
+            <span className="btn">Write to me</span>
+          </a>
+          <ul className="contact-links" data-reveal>
             {siteConfig.socials.map((social) => (
-              <li key={social.label}><a href={social.href} target="_blank" rel="noopener noreferrer">{social.label}</a></li>
+              <li key={social.label}><a className="text-link" href={social.href} target="_blank" rel="noopener noreferrer">{social.label}</a></li>
             ))}
-            <li><a href={siteConfig.resume} target="_blank" rel="noopener">Résumé (PDF)</a></li>
+            <li><a className="text-link" href={siteConfig.resume} target="_blank" rel="noopener">Résumé (PDF)</a></li>
           </ul>
         </section>
       </main>
@@ -168,7 +176,7 @@ export default function Home() {
       <footer className="site-footer">
         <span>© {new Date().getFullYear()} Allwin Alex</span>
         <span>{hero.role}, {siteConfig.location}</span>
-        <a href="#main">Back to top</a>
+        <a className="text-link" href="#main">Back to top</a>
       </footer>
     </>
   );

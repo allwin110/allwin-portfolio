@@ -1,18 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Geist, Geist_Mono, Libre_Franklin } from "next/font/google";
+import { Wix_Madefor_Display, Wix_Madefor_Text } from "next/font/google";
+import { GlassLight } from "@/components/glass-light";
 import { siteConfig } from "./data/site";
 import { projectsData } from "./data/projects";
 import "./globals.css";
 
-const sans = Geist({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
-const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
-// Editorial (Hallmark's Brutal theme) sets everything in Libre Franklin at 400, 700 and 900.
-const franklin = Libre_Franklin({ subsets: ["latin"], weight: ["400", "700", "900"], variable: "--font-franklin", display: "swap" });
-// Glass sets its display type in Bricolage Grotesque, a grotesk with enough character to carry maximalism.
-const bricolage = Bricolage_Grotesque({ subsets: ["latin"], weight: "variable", axes: ["opsz", "wdth"], variable: "--font-bricolage", display: "swap" });
+// Hallmark's Dusk theme: Wix Madefor Display at a quiet weight over Wix Madefor Text.
+const display = Wix_Madefor_Display({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-wix-display", display: "swap" });
+const text = Wix_Madefor_Text({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-wix-text", display: "swap" });
 
-// Runs before first paint: picks the saved art direction (or ?style=…) so nothing flashes.
-const styleInitScript = `(function(){try{var q=new URLSearchParams(location.search).get('style');var ok=['editorial','midnight','glass'];var s=ok.indexOf(q)>-1?q:localStorage.getItem('site-style');if(ok.indexOf(q)>-1)localStorage.setItem('site-style',q);document.documentElement.dataset.style=ok.indexOf(s)>-1?s:'editorial';}catch(e){}})();`;
+// Runs before first paint: picks the saved mode (or ?style=…) so nothing flashes.
+const styleInitScript = `(function(){try{var ok=['dusk','dawn'];var q=new URLSearchParams(location.search).get('style');var s=ok.indexOf(q)>-1?q:localStorage.getItem('site-style');if(ok.indexOf(q)>-1)localStorage.setItem('site-style',q);document.documentElement.dataset.style=ok.indexOf(s)>-1?s:'dusk';}catch(e){}})();`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -30,8 +28,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6f7f9" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b0c10" },
+    { media: "(prefers-color-scheme: light)", color: "#f3f0eb" },
+    { media: "(prefers-color-scheme: dark)", color: "#12151b" },
   ],
 };
 
@@ -51,12 +49,13 @@ const personJsonLd = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" data-style="editorial" className={`${sans.variable} ${mono.variable} ${franklin.variable} ${bricolage.variable}`} suppressHydrationWarning>
+    <html lang="en" data-style="dusk" className={`${display.variable} ${text.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: styleInitScript }} />
       </head>
       <body>
         {children}
+        <GlassLight />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }} />
       </body>
     </html>

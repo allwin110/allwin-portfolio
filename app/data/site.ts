@@ -14,10 +14,10 @@ export const siteConfig = {
   ],
 } as const;
 
+/** One design, two hours of the day: slate and smoked glass, or bone and frosted glass. */
 export const styleOptions = [
-  { id: "editorial", label: "Editorial", hint: "Ruled grid, heavy type, light paper" },
-  { id: "midnight", label: "Midnight", hint: "Editorial with the lights off" },
-  { id: "glass", label: "Glass", hint: "Frosted panels over saturated colour, everything turned up" },
+  { id: "dusk", label: "Dusk", hint: "Slate and smoked glass" },
+  { id: "dawn", label: "Dawn", hint: "Bone and frosted glass" },
 ] as const;
 
 export type StyleId = (typeof styleOptions)[number]["id"];

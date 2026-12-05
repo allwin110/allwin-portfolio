@@ -13,11 +13,11 @@ function subscribe(listener: () => void) {
 
 function getSnapshot(): StyleId {
   const current = document.documentElement.dataset.style;
-  return styleOptions.find((option) => option.id === current)?.id ?? 'editorial';
+  return styleOptions.find((option) => option.id === current)?.id ?? 'dusk';
 }
 
 function getServerSnapshot(): StyleId {
-  return 'editorial';
+  return 'dusk';
 }
 
 function applyStyle(next: StyleId) {
@@ -30,11 +30,14 @@ function applyStyle(next: StyleId) {
   listeners.forEach((listener) => listener());
 }
 
-/** The active art direction lives on <html data-style>, set before paint by the layout script. */
+/**
+ * The active mode lives on <html data-style>, set before paint by the layout script.
+ * Switching pours the new mode in as a circle that grows from the point that was pressed.
+ */
 export function useSiteStyle() {
   const style = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
-  const setStyle = useCallback((next: StyleId) => {
+  const setStyle = useCallback((next: StyleId, origin?: { x: number; y: number }) => {
     if (next === getSnapshot()) return;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!document.startViewTransition || reduceMotion) {
@@ -42,6 +45,8 @@ export function useSiteStyle() {
       return;
     }
     const root = document.documentElement;
+    root.style.setProperty('--vx', `${origin?.x ?? window.innerWidth / 2}px`);
+    root.style.setProperty('--vy', `${origin?.y ?? 0}px`);
     root.classList.add('style-transition');
     const transition = document.startViewTransition(() => flushSync(() => applyStyle(next)));
     transition.finished.finally(() => root.classList.remove('style-transition'));
