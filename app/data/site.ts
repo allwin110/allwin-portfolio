@@ -15,7 +15,7 @@ export const siteConfig = {
 } as const;
 
 export const styleOptions = [
-  { id: "editorial", label: "Editorial", hint: "Paper, serif, quiet" },
+  { id: "editorial", label: "Editorial", hint: "Ruled grid, heavy type, light paper" },
   { id: "midnight", label: "Midnight", hint: "Dark, grotesk, bold" },
 ] as const;
 
