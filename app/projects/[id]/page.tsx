@@ -24,8 +24,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description: project.summary,
     alternates: { canonical: `/projects/${project.id}` },
-    openGraph: { type: 'article', title: `${title} · Allwin Alex`, description: project.summary, url: `/projects/${project.id}`, images: [{ url: project.cover.src, alt: project.cover.alt }] },
-    twitter: { card: 'summary_large_image', title: `${title} · Allwin Alex`, description: project.summary, images: [project.cover.src] },
+    openGraph: { type: 'article', title: `${title} | Allwin Alex`, description: project.summary, url: `/projects/${project.id}`, images: [{ url: project.cover.src, alt: project.cover.alt }] },
+    twitter: { card: 'summary_large_image', title: `${title} | Allwin Alex`, description: project.summary, images: [project.cover.src] },
   };
 }
 
@@ -46,9 +46,9 @@ export default async function ProjectPage({ params }: Props) {
         </nav>
 
         <header className="case-hero">
-          <p className="kicker" data-enter>Case study {String(projectNumber).padStart(2, '0')} · {project.category}</p>
           <h1 className="case-title" data-enter>{project.title}</h1>
           <p className="case-summary" data-enter>{project.summary}</p>
+          <p className="case-meta" data-enter>Case study {projectNumber} of {projectsData.length}, {project.category}</p>
           {project.metric && <p className="case-metric" data-enter><strong>{project.metric.value}</strong> {project.metric.label}</p>}
         </header>
 
@@ -68,8 +68,8 @@ export default async function ProjectPage({ params }: Props) {
         {project.sections.map((section, index) => (
           <section className="case-section" key={section.label} aria-labelledby={`s-${index}`}>
             <div className="case-text" data-reveal>
-              <p className="kicker">{String(index + 1).padStart(2, '0')} — {section.label}</p>
-              <h2 id={`s-${index}`}>{section.title}</h2>
+              <h2 id={`s-${index}`}>{section.label}</h2>
+              <p className="case-lead">{section.title.replace(/\.$/, '')}</p>
               {section.body?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
               {section.list && <ul className="case-list">{section.list.map((item) => <li key={item}>{item}</li>)}</ul>}
             </div>
@@ -85,8 +85,7 @@ export default async function ProjectPage({ params }: Props) {
         ))}
 
         <section className="case-outcomes" aria-labelledby="outcomes-title">
-          <p className="kicker" data-reveal>Outcomes</p>
-          <h2 id="outcomes-title" data-reveal>What changed</h2>
+          <h2 id="outcomes-title" data-reveal>Outcomes</h2>
           <ul>{project.outcomes.map((outcome) => <li key={outcome} data-reveal>{outcome}</li>)}</ul>
           {project.learnings && (
             <div className="case-learnings" data-reveal>
@@ -97,15 +96,15 @@ export default async function ProjectPage({ params }: Props) {
         </section>
 
         <Link href={`/projects/${next.id}`} className="next-case" data-reveal>
-          <span className="kicker">Next case study</span>
-          <span className="next-title">{next.title} <span aria-hidden="true">→</span></span>
+          <span className="next-label">Next case study</span>
+          <span className="next-title">{next.title}</span>
         </Link>
       </main>
 
       <footer className="site-footer">
         <span>© {new Date().getFullYear()} Allwin Alex</span>
         <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
-        <a href="#main">Back to top ↑</a>
+        <a href="#main">Back to top</a>
       </footer>
     </>
   );

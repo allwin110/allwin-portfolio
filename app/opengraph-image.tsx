@@ -1,10 +1,14 @@
-import { ImageResponse } from "next/og";
+﻿import { ImageResponse } from "next/og";
 
-export const alt = "Allwin Alex — Enterprise product designer. Turning complex systems into clear, efficient experiences.";
+export const alt = "Allwin Alex, enterprise product designer. Turning complex systems into clear, efficient experiences.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
+// The Editorial palette from globals.css, as tokens for the share image.
+const tokens = { paper: "#f2efe7", ink: "#1b1a17", muted: "#5c574d" };
+
 export default function OpengraphImage() {
+  const { paper, ink, muted } = tokens;
   return new ImageResponse(
     (
       <div
@@ -15,25 +19,25 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px 72px",
-          background: "#f3f0e8",
-          color: "#121211",
+          background: paper,
+          color: ink,
           fontFamily: "serif",
         }}
       >
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 24, fontFamily: "monospace", letterSpacing: 2, textTransform: "uppercase", color: "#5d594f" }}>
-          <span>Allwin Alex©</span>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 26, fontFamily: "sans-serif", color: muted }}>
+          <span>Allwin Alex</span>
           <span>Enterprise product designer</span>
         </div>
         <div style={{ display: "flex", flexDirection: "column", fontSize: 108, letterSpacing: -3, lineHeight: 0.95 }}>
           <span>Turning complex</span>
-          <span style={{ display: "flex", gap: 24 }}>systems into <span style={{ color: "#d9431e", fontStyle: "italic" }}>clear,</span></span>
-          <span>efficient experiences.</span>
+          <span>systems into clear,</span>
+          <span>efficient experiences</span>
         </div>
-        <div style={{ display: "flex", gap: 40, fontSize: 24, fontFamily: "monospace", color: "#5d594f", borderTop: "2px solid #121211", paddingTop: 22 }}>
+        <div style={{ display: "flex", gap: 48, fontSize: 26, fontFamily: "sans-serif", color: muted, borderTop: `2px solid ${ink}`, paddingTop: 24 }}>
           <span>9+ years</span>
-          <span>SaaS · Cloud · Infra</span>
+          <span>SaaS, cloud and infra</span>
           <span>AI-assisted UX</span>
-          <span>UX Lead · Aziro</span>
+          <span>UX Lead at Aziro</span>
         </div>
       </div>
     ),

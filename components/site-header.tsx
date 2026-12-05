@@ -36,7 +36,7 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <Link href="/" className="wordmark" onClick={() => setOpen(false)}>
-        Allwin Alex<span aria-hidden="true">©</span>
+        Allwin Alex
       </Link>
 
       <nav className="header-nav" aria-label="Main">
@@ -72,12 +72,10 @@ export function SiteHeader() {
       </div>
 
       <nav id="mobile-menu" className="mobile-menu" aria-label="Mobile" hidden={!open}>
-        {links.map((link, index) => (
-          <Link key={link.href} href={link.href} onClick={() => setOpen(false)}>
-            <span aria-hidden="true">0{index + 1}</span>{link.label}
-          </Link>
+        {links.map((link) => (
+          <Link key={link.href} href={link.href} onClick={() => setOpen(false)}>{link.label}</Link>
         ))}
-        <a href={siteConfig.resume} target="_blank" rel="noopener"><span aria-hidden="true">05</span>Résumé (PDF)</a>
+        <a href={siteConfig.resume} target="_blank" rel="noopener">Résumé (PDF)</a>
       </nav>
     </header>
   );

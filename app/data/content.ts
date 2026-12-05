@@ -3,12 +3,10 @@
 // AI Workflows notes, Cloud Orchestration Story and the Website Hero Images drafts.
 
 export const hero = {
-  eyebrow: "Enterprise product designer · AI-assisted UX workflows · SaaS & infra platforms",
-  headline: ["Turning complex", "systems into clear,", "efficient experiences."],
-  emphasis: "clear,",
-  intro:
-    "I partner with product and engineering teams to simplify operational complexity through thoughtful UX, AI-assisted design and scalable design systems.",
-  status: "UX Lead · Aziro Technologies · Chennai, India",
+  headline: ["Turning complex", "systems into clear,", "efficient experiences"],
+  // One sentence, cut down from the vault's positioning line (Hallmark: hero sentence ≤ 12 words).
+  intro: "I help product and engineering teams simplify operational complexity.",
+  role: "UX Lead at Aziro Technologies",
 };
 
 export const metrics = [
