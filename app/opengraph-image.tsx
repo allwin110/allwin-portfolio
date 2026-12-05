@@ -5,7 +5,7 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 // The Editorial palette from globals.css, as tokens for the share image.
-const tokens = { paper: "#f2efe7", ink: "#1b1a17", muted: "#5c574d" };
+const tokens = { paper: "#eef1f3", ink: "#131a22", muted: "#56616c" };
 
 export default function OpengraphImage() {
   const { paper, ink, muted } = tokens;

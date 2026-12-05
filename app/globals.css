@@ -9,15 +9,15 @@
 /* ---------- Tokens ---------- */
 :root {
   color-scheme: light;
-  /* Editorial: paper, ink, one vermilion */
-  --bg: #f2efe7;
-  --bg-2: #e9e4d9;
-  --surface: #faf8f3;
-  --ink: #1b1a17;
-  --muted: #5c574d;
-  --accent: #b23c16;
+  /* Editorial: cool proof paper, blue-black ink, one cobalt */
+  --bg: #eef1f3;
+  --bg-2: #e2e7eb;
+  --surface: #f8fafb;
+  --ink: #131a22;
+  --muted: #56616c;
+  --accent: #2048c8;
   --on-accent: #ffffff;
-  --on-ink: #f2efe7;
+  --on-ink: #eef1f3;
   --line: color-mix(in srgb, var(--ink) 12%, transparent);
   --line-strong: color-mix(in srgb, var(--ink) 80%, transparent);
   --shadow: 0 24px 48px -32px color-mix(in srgb, var(--ink) 40%, transparent);
