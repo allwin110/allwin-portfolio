@@ -16,7 +16,7 @@ export const siteConfig = {
 
 export const styleOptions = [
   { id: "editorial", label: "Editorial", hint: "Ruled grid, heavy type, light paper" },
-  { id: "midnight", label: "Midnight", hint: "Dark, grotesk, bold" },
+  { id: "midnight", label: "Midnight", hint: "Editorial with the lights off" },
 ] as const;
 
 export type StyleId = (typeof styleOptions)[number]["id"];
