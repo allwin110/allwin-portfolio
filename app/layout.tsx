@@ -43,7 +43,8 @@ const personJsonLd = {
   email: `mailto:${siteConfig.email}`,
   worksFor: { "@type": "Organization", name: "Aziro Technologies" },
   address: { "@type": "PostalAddress", addressLocality: "Chennai", addressCountry: "IN" },
-  sameAs: siteConfig.socials.map((social) => social.href),
+  // Naukri has no public profile page, so it is no identity link for search engines.
+  sameAs: siteConfig.socials.filter((social) => social.label !== "Naukri").map((social) => social.href),
   knowsAbout: ["Enterprise UX", "Infrastructure UX", "AI-assisted UX workflows", "Design systems", "Accessibility"],
   subjectOf: projectsData.map((project) => ({ "@type": "CreativeWork", name: project.title, url: `${siteConfig.url}/projects/${project.id}` })),
 };

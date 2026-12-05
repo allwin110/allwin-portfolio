@@ -9,6 +9,7 @@ export const siteConfig = {
   location: "Chennai, India",
   resume: "/Allwin_Alex_Resume.pdf",
   socials: [
+    { label: "Naukri", href: "https://www.naukri.com/mnjuser/profile" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/allwin-alex91/" },
     { label: "Behance", href: "https://www.behance.net/allwinalex" },
   ],
