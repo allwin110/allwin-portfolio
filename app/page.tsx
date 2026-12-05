@@ -77,7 +77,7 @@ export default function Home() {
             <p className="lede">Four case studies in {categoryLine}.</p>
           </header>
 
-          <WorkTour items={projectsData.map(({ id, title, category, summary, cover, metric }) => ({ id, title, category, summary, cover, metric }))} />
+          <WorkTour items={projectsData.map(({ id, title, category, hook, summary, coverScene, metric }) => ({ id, title, category, hook, summary, coverScene, metric }))} />
 
           <div className="also" data-reveal>
             <h3>Also</h3>

@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { SiteHeader } from '@/components/site-header';
+import { Scene } from '@/components/scenes/scene';
 import { getNextProject, getProject, projectsData } from '../../data/projects';
 import { siteConfig } from '../../data/site';
 
@@ -46,7 +47,8 @@ export default async function ProjectPage({ params }: Props) {
         </nav>
 
         <header className="case-hero">
-          <h1 className="case-title" data-enter>{project.title}</h1>
+          <p className="case-kicker" data-enter>{project.title}</p>
+          <h1 className="case-title" data-enter>{project.hook}</h1>
           <p className="case-summary" data-enter>{project.summary}</p>
           <p className="case-meta" data-enter>Case study {projectNumber} of {projectsData.length}, {project.category}</p>
           {project.metric && <p className="case-metric" data-enter><strong>{project.metric.value}</strong> {project.metric.label}</p>}
@@ -54,11 +56,14 @@ export default async function ProjectPage({ params }: Props) {
 
         <figure className="case-cover">
           <ViewTransition name={`cover-${project.id}`} share="cover-morph">
-            <span className="case-cover-img">
-              <Image src={project.cover.src} alt={project.cover.alt} fill priority sizes="100vw" />
+            <span className="case-stage glass">
+              <Scene id={project.coverScene.id} label={project.coverScene.caption} />
             </span>
           </ViewTransition>
-          <figcaption>{project.cover.caption}</figcaption>
+          <figcaption>
+            <span>{project.coverScene.caption}</span>
+            <span className="case-note">Recreated in code. The shipped product is under NDA, so names and numbers are illustrative; the structure and the decisions are the work.</span>
+          </figcaption>
         </figure>
 
         <dl className="case-facts" data-reveal>
@@ -68,11 +73,19 @@ export default async function ProjectPage({ params }: Props) {
         {project.sections.map((section, index) => (
           <section className="case-section" key={section.label} aria-labelledby={`s-${index}`}>
             <div className="case-text" data-reveal>
-              <h2 id={`s-${index}`}>{section.label}</h2>
+              <h2 id={`s-${index}`}><span className="case-num">{String(index + 1).padStart(2, '0')}</span>{section.label}</h2>
               <p className="case-lead">{section.title.replace(/\.$/, '')}</p>
               {section.body?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
               {section.list && <ul className="case-list">{section.list.map((item) => <li key={item}>{item}</li>)}</ul>}
             </div>
+            {section.scene && (
+              <figure className="case-figure" data-reveal>
+                <span className="case-stage glass">
+                  <Scene id={section.scene.id} label={section.scene.caption} />
+                </span>
+                <figcaption>{section.scene.caption}</figcaption>
+              </figure>
+            )}
             {section.image && (
               <figure className="case-figure" data-reveal>
                 <span className="case-figure-img">
@@ -83,6 +96,26 @@ export default async function ProjectPage({ params }: Props) {
             )}
           </section>
         ))}
+
+        {project.shipped && (
+          <section className="case-shipped" aria-labelledby="shipped-title">
+            <div className="case-text" data-reveal>
+              <h2 id="shipped-title">From the shipped product</h2>
+              <p className="case-lead">The real screens, sanitised</p>
+              <p>What can be shown under NDA: the production interface with customer data removed.</p>
+            </div>
+            <ul className="shipped-grid">
+              {project.shipped.map((shot) => (
+                <li key={shot.src} data-reveal>
+                  <span className="case-figure-img">
+                    <Image src={shot.src} alt={shot.alt} fill sizes="(max-width: 900px) 94vw, 44vw" />
+                  </span>
+                  <span className="shipped-caption">{shot.caption}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <section className="case-outcomes" aria-labelledby="outcomes-title">
           <h2 id="outcomes-title" data-reveal>Outcomes</h2>
@@ -96,8 +129,8 @@ export default async function ProjectPage({ params }: Props) {
         </section>
 
         <Link href={`/projects/${next.id}`} className="next-case" data-reveal>
-          <span className="next-label">Next case study</span>
-          <span className="next-title">{next.title}</span>
+          <span className="next-label">Next case study: {next.title}</span>
+          <span className="next-title">{next.hook}</span>
         </Link>
       </main>
 

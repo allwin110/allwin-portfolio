@@ -1,16 +1,17 @@
 'use client';
 
 import { ViewTransition, useState } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import type { Project } from '@/app/data/projects';
+import { Scene } from './scenes/scene';
 
-type Item = Pick<Project, 'id' | 'title' | 'category' | 'summary' | 'cover' | 'metric'>;
+type Item = Pick<Project, 'id' | 'title' | 'category' | 'hook' | 'summary' | 'coverScene' | 'metric'>;
 
 /**
  * The work as a tour: a ruled list beside one glass pane. Pointing at or focusing
- * a case opens it to a line and pours its cover into the pane; the cover then
- * flows into the case study on click. On small screens every case stays open.
+ * a case opens it to its story in a line and pours its scene into the pane, where
+ * it plays; the scene then flows into the case study on click. On small screens
+ * every case stays open with its own scene.
  */
 export function WorkTour({ items }: { items: Item[] }) {
   const [active, setActive] = useState(0);
@@ -32,9 +33,10 @@ export function WorkTour({ items }: { items: Item[] }) {
               <span className="tour-cat">{item.category}</span>
               <span className="tour-more">
                 <span className="tour-more-inner">
-                  <span className="tour-thumb">
-                    <Image src={item.cover.src} alt="" fill sizes="(max-width: 900px) 92vw, 1px" />
+                  <span className="tour-thumb" aria-hidden="true">
+                    <Scene id={item.coverScene.id} label={item.coverScene.caption} />
                   </span>
+                  <span className="tour-hook">{item.hook}</span>
                   <span className="tour-summary">{item.summary}</span>
                   {item.metric && (
                     <span className="tour-metric"><strong>{item.metric.value}</strong> {item.metric.label}</span>
@@ -52,12 +54,12 @@ export function WorkTour({ items }: { items: Item[] }) {
           {items.map((item, index) => (
             <ViewTransition key={item.id} name={`cover-${item.id}`} share="cover-morph">
               <span className="tour-cover" data-active={index === active || undefined}>
-                <Image src={item.cover.src} alt="" fill sizes="(max-width: 900px) 1px, 56vw" priority={index === 0} />
+                <Scene id={item.coverScene.id} label={item.coverScene.caption} active={index === active} />
               </span>
             </ViewTransition>
           ))}
         </div>
-        <p className="tour-caption">{current.cover.caption}</p>
+        <p className="tour-caption">{current.coverScene.caption} Recreated in code; the product is under NDA.</p>
       </div>
     </div>
   );

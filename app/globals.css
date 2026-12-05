@@ -5,7 +5,8 @@
 /* Hallmark · dismissed F24 · the lit edge and the deep drop are what make a pane read as glass */
 /* Hallmark · dismissed 29 · smoked glass with a lit edge is the Dusk surface and the owner's brief (liquid glass); it sits only over the portrait and the moving page */
 /* Hallmark · dismissed F7 · the pill radius is the liquid-glass language: the floating bar, its links and focus rings are all controls */
-/* Hallmark · dismissed F4 · Dusk's control pair: one periwinkle pill beside a ghost pill at 4% light */
+/* Hallmark · dismissed F15 · the page keeps one column gap; the em gaps live inside scenes.css, recreated product screens that scale with their own width */
+/* Hallmark · dismissed F4 ·Dusk's control pair: one periwinkle pill beside a ghost pill at 4% light */
 /* Hallmark · dropped /projects/${featured.id}, onClick, onPointerEnter, onPointerLeave, onPointerMove · the featured case now lives in the work tour, which links all four; the mode switch passes the press point, and the tour and nav blob use their own handlers */
 /* Unslop pass (heydamir/unslop, CC BY 4.0) · product: a portfolio for an enterprise UX lead · character: calm, exact, unhurried · world: infrastructure consoles at the end of the day · moment: the work tour · signature: glass that moves like liquid */
 
@@ -503,12 +504,12 @@ html[data-style="dawn"] .text-link:hover { color: var(--focus); }
   transition: grid-template-rows 0.6s var(--ease-fluid), opacity 0.4s var(--ease-fluid);
 }
 .tour-more-inner { display: grid; gap: 12px; min-height: 0; overflow: hidden; }
-.tour-summary { padding-top: 12px; color: var(--ink-2); font-size: 15px; line-height: 1.55; }
+.tour-hook { padding-top: 12px; color: var(--ink); font-size: 17px; font-weight: 500; line-height: 1.4; }
+.tour-summary { color: var(--ink-2); font-size: 15px; line-height: 1.55; }
 .tour-metric { color: var(--muted); font-size: 14px; }
 .tour-metric strong { color: var(--ink); font-weight: 600; }
 .tour-cta { justify-self: start; color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 5px; }
-.tour-thumb { position: relative; display: none; overflow: hidden; aspect-ratio: 16 / 10; margin-top: 12px; border-radius: var(--radius-inner); background: var(--paper-2); }
-.tour-thumb img { object-fit: cover; object-position: top left; }
+.tour-thumb { display: none; margin-top: 12px; padding: 4px; border-radius: var(--radius-card); background: var(--glass); box-shadow: var(--glass-hi); }
 
 .tour-list li[data-active] .tour-dot { scale: 1; }
 .tour-list li[data-active] .tour-title { color: var(--ink); }
@@ -524,7 +525,7 @@ html[data-style="dawn"] .text-link:hover { color: var(--focus); }
   filter: blur(10px);
   transition: opacity 0.6s var(--ease-fluid), scale 0.9s var(--ease-fluid), filter 0.6s var(--ease-fluid);
 }
-.tour-cover img { object-fit: cover; object-position: top left; }
+.tour-cover .scene { position: absolute; inset: 0; aspect-ratio: auto; }
 .tour-cover[data-active] { opacity: 1; scale: 1; filter: none; }
 .tour-caption { padding: 12px 8px 4px; color: var(--muted); font-size: 14px; }
 
@@ -641,21 +642,35 @@ html[data-style="dawn"] .text-link:hover { color: var(--focus); }
 .case-metric { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; color: var(--muted); }
 .case-metric strong { color: var(--ink); font-family: var(--font-display); font-size: clamp(36px, 4vw, 48px); font-weight: 500; letter-spacing: var(--tracking-display); line-height: 1; }
 
-.case-cover-img,
+.case-kicker { color: var(--muted); font-size: 15px; font-weight: 500; }
+
+/* A scene sits in one pane of glass, like the work tour's */
+.case-stage { display: block; max-width: 1120px; margin-inline: auto; padding: 8px; border-radius: var(--radius-card); }
+.case-cover figcaption,
+.case-figure:has(.case-stage) figcaption { max-width: 1120px; margin-inline: auto; }
 .case-figure-img {
   position: relative;
   display: block;
   overflow: hidden;
+  aspect-ratio: 1672 / 941;
   border-radius: var(--radius-card);
   background: var(--paper-2);
   box-shadow: var(--glass-hi), var(--shadow-card);
 }
-.case-cover-img { aspect-ratio: 16 / 9; }
-.case-figure-img { aspect-ratio: 1672 / 941; }
-.case-cover-img img,
 .case-figure-img img { object-fit: cover; object-position: top left; }
 .case-cover figcaption,
 .case-figure figcaption { margin-top: 16px; color: var(--muted); font-size: 14px; }
+.case-cover figcaption { display: grid; gap: 4px; }
+.case-note { max-width: 72ch; color: var(--muted); font-size: 13px; opacity: 0.8; }
+.case-text h2 { display: flex; align-items: baseline; gap: 12px; }
+.case-num { color: var(--accent); font-variant-numeric: tabular-nums; }
+html[data-style="dawn"] .case-num { color: var(--focus); }
+
+/* The real screens, sanitised, as a quiet grid after the story */
+.case-shipped { padding-top: clamp(72px, 9vw, 140px); }
+.shipped-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px var(--col-gap); margin-top: clamp(40px, 5vw, 64px); }
+.shipped-grid li { display: grid; gap: 12px; }
+.shipped-caption { color: var(--muted); font-size: 14px; }
 
 /* The facts as one ruled tally */
 .case-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(48px, 6vw, 88px); border-block: 1px solid var(--rule); }
@@ -794,6 +809,8 @@ html.style-transition::view-transition-new(root) { animation: pour-in 0.8s var(-
   .case-facts > div:nth-child(odd) { padding-left: 0; border-left: 0; }
   .case-facts > div:nth-child(n + 3) { border-top: 1px solid var(--rule); }
   .case-list { grid-template-columns: minmax(0, 1fr); }
+  .shipped-grid { grid-template-columns: minmax(0, 1fr); }
+  .case-stage { padding: 4px; }
 }
 
 @media (max-width: 560px) {

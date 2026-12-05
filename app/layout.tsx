@@ -4,6 +4,7 @@ import { GlassLight } from "@/components/glass-light";
 import { siteConfig } from "./data/site";
 import { projectsData } from "./data/projects";
 import "./globals.css";
+import "./scenes.css";
 
 // Hallmark's Dusk theme: Wix Madefor Display at a quiet weight over Wix Madefor Text.
 const display = Wix_Madefor_Display({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-wix-display", display: "swap" });
