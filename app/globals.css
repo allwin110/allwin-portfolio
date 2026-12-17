@@ -50,6 +50,9 @@
   --shadow-card: 0 40px 80px -32px oklch(8% 0.02 268 / 0.7);
   --sheen: oklch(100% 0 0 / 0.08);
   --stage-light: oklch(30% 0.02 268);
+  --portrait-grade: saturate(0.86) brightness(0.92) contrast(1.03);
+  --portrait-sheen: oklch(100% 0 0 / 0.1);
+  --portrait-frost: oklch(18% 0.02 268 / 0.45);
 
   /* Dawn: the same design at first light. Soft white stock, slate ink, frosted glass. */
   --dawn-paper: oklch(98.2% 0.002 250);
@@ -137,6 +140,9 @@ html[data-style="dawn"] {
   --sheen: var(--dawn-sheen);
   --stage-light: var(--dawn-stage-light);
   --stage-edge: var(--dawn-stage-edge);
+  --portrait-grade: saturate(0.9) brightness(1.04) contrast(0.96);
+  --portrait-sheen: oklch(100% 0 0 / 0.28);
+  --portrait-frost: oklch(98.2% 0.002 250 / 0.5);
 }
 
 /* ---------- Base ---------- */
@@ -437,13 +443,29 @@ html[data-style="dawn"] .text-link:hover { color: var(--focus); }
   inset: 0 0 0 14%;
   overflow: hidden;
   border-radius: var(--radius-card);
-  background: radial-gradient(ellipse 80% 70% at 50% 28%, var(--stage-light), var(--stage-edge, var(--paper-2)) 72%);
-  box-shadow: var(--glass-hi);
 }
-.hero-portrait img { object-fit: cover; object-position: 50% 0; }
-/* Headroom above the crown, as a studio headshot has. The cut-out is transparent, so the white
-   sweep fills it; the overrides beat the inline box that a fill image is given. */
-.hero-portrait img { top: 7% !important; height: 93% !important; }
+/* The photograph is mounted in the same frosted glass as the panes: a thin glass bezel around it
+   (the figure is .glass, so it catches the cursor light too), and over it a pane of glass, with a
+   raking sheen from the top left, a bright inner edge, and a soft frost rising from the foot. */
+.portrait-frame {
+  position: absolute;
+  inset: 7px;
+  overflow: hidden;
+  border-radius: calc(var(--radius-card) - 7px);
+}
+.portrait-frame::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    linear-gradient(152deg, var(--portrait-sheen) 0%, transparent 34%),
+    linear-gradient(to top, var(--portrait-frost) 0%, transparent 42%);
+  box-shadow: inset 0 1px 0 oklch(100% 0 0 / 0.55), inset 0 0 0 1px oklch(100% 0 0 / 0.16);
+  pointer-events: none;
+  content: "";
+}
+/* Crop from the head down, keeping the headroom; a light grade lifts the photo toward the page */
+.hero-portrait img { object-fit: cover; object-position: 50% 12%; filter: var(--portrait-grade); }
 
 .hero-pane { position: absolute; bottom: -32px; left: 0; width: min(400px, 76%); padding: 16px 20px 20px; }
 .pane-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--veil-2); }
