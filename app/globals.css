@@ -51,24 +51,38 @@
   --sheen: oklch(100% 0 0 / 0.08);
   --stage-light: oklch(30% 0.02 268);
 
-  /* Dawn: the same design at first light. Bone stock, slate ink, frosted glass. */
-  --dawn-paper: oklch(95.5% 0.008 75);
-  --dawn-paper-2: oklch(92% 0.01 75);
-  --dawn-paper-3: oklch(88.5% 0.011 75);
+  /* Dawn: the same design at first light. Soft white stock, slate ink, frosted glass. */
+  --dawn-paper: oklch(98.2% 0.002 250);
+  --dawn-paper-2: oklch(95.6% 0.003 250);
+  --dawn-paper-3: oklch(92.5% 0.004 250);
   --dawn-ink: oklch(21% 0.016 268);
   --dawn-ink-2: oklch(32% 0.02 266);
   --dawn-muted: oklch(45% 0.016 265);
-  --dawn-rule: oklch(85% 0.01 75);
+  --dawn-rule: oklch(89.5% 0.004 250);
   --dawn-veil: oklch(21% 0.016 268 / 0.04);
   --dawn-veil-2: oklch(21% 0.016 268 / 0.08);
-  --dawn-focus: oklch(48% 0.13 274);
-  --dawn-apricot-ink: oklch(48% 0.11 55);
-  --dawn-well: oklch(90% 0.011 75);
-  --dawn-glass: oklch(99% 0.004 75 / 0.6);
+  /* Dawn wears Gulf racing colours: powder blue for done and on, Gulf orange for open and next.
+     The blue is pale, so it fills (with navy on it) rather than writes; orange that sets text
+     is burnt down until it reads on bone. */
+  --dawn-accent: oklch(76% 0.09 232);
+  --dawn-accent-ink: oklch(24% 0.06 248);
+  --dawn-accent-hi: oklch(83% 0.075 232);
+  --dawn-accent-ring: oklch(62% 0.11 236 / 0.35);
+  --dawn-focus: oklch(47% 0.12 244);
+  --dawn-apricot: oklch(66% 0.21 40);
+  --dawn-apricot-ink: oklch(53% 0.18 38);
+  --dawn-apricot-wash: oklch(66% 0.21 40 / 0.1);
+  --dawn-apricot-edge: oklch(66% 0.21 40 / 0.32);
+  --dawn-apricot-glow: oklch(66% 0.21 40 / 0.4);
+  --dawn-apricot-clear: oklch(66% 0.21 40 / 0);
+  --dawn-well: oklch(94.5% 0.004 250);
+  --dawn-glass: oklch(99.6% 0.001 250 / 0.62);
   --dawn-glass-hi: inset 0 1px 0 oklch(100% 0 0 / 0.9), inset 0 0 0 1px oklch(21% 0.016 268 / 0.07);
   --dawn-shadow-card: 0 30px 70px -30px oklch(30% 0.03 268 / 0.35);
   --dawn-sheen: oklch(100% 0 0 / 0.6);
-  --dawn-stage-light: oklch(98% 0.005 75);
+  --dawn-stage-light: oklch(99.6% 0.001 250);
+  --dawn-card: oklch(99.8% 0.001 250);
+  --dawn-well-rule: oklch(91% 0.004 250);
 
   --font-display: var(--font-wix-display), ui-sans-serif, system-ui, sans-serif;
   --font-body: var(--font-wix-text), ui-sans-serif, system-ui, sans-serif;
@@ -102,8 +116,19 @@ html[data-style="dawn"] {
   --veil: var(--dawn-veil);
   --veil-2: var(--dawn-veil-2);
   --focus: var(--dawn-focus);
+  --accent: var(--dawn-accent);
+  --accent-ink: var(--dawn-accent-ink);
+  --accent-hi: var(--dawn-accent-hi);
+  --accent-ring: var(--dawn-accent-ring);
+  --apricot: var(--dawn-apricot);
   --apricot-ink: var(--dawn-apricot-ink);
+  --apricot-wash: var(--dawn-apricot-wash);
+  --apricot-edge: var(--dawn-apricot-edge);
+  --apricot-glow: var(--dawn-apricot-glow);
+  --apricot-clear: var(--dawn-apricot-clear);
   --well: var(--dawn-well);
+  --card: var(--dawn-card);
+  --well-rule: var(--dawn-well-rule);
   --glass: var(--dawn-glass);
   --glass-hi: var(--dawn-glass-hi);
   --shadow-card: var(--dawn-shadow-card);
@@ -502,7 +527,8 @@ html[data-style="dawn"] .text-link:hover { color: var(--focus); }
   padding: 14px 16px 16px;
   /* The reveal on the strip leaves a filter behind, which keeps backdrop blur from seeing past it,
      so this pane carries its own near-solid ground to stay readable over the hero */
-  background: color-mix(in oklch, var(--paper) 97%, transparent);
+  /* Mixed in sRGB: in oklch, transparent's missing hue drops the paper's and leaves a pink cast */
+  background: color-mix(in srgb, var(--paper) 97%, transparent);
   text-align: left;
   translate: calc(-50% + var(--shift)) 10px;
   scale: 0.94;
