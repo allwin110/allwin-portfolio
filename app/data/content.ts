@@ -16,16 +16,20 @@ export const metrics = [
   { value: "~90%", label: "User satisfaction on the CSAT platform" },
 ];
 
+// Each capability opens a small infographic on hover, focus or tap. The proof lines and
+// figures restate what the case studies and metrics above already say; nothing new is claimed.
 export const capabilities = [
-  "Enterprise product design",
-  "Infrastructure & ops UX",
-  "AI-assisted UX workflows",
-  "Information architecture",
-  "Design systems",
-  "Accessibility",
-  "RBAC & multi-tenant admin",
-  "React-aware prototyping",
-];
+  { label: "Enterprise product design", viz: "untangle", proof: "Four enterprise platforms taken from tangled requirements to calm, shippable flows." },
+  { label: "Infrastructure & ops UX", viz: "cluster", proof: "Cloud consoles that answer one question fast: what is running, and what broke.", figure: { value: "Strong", label: "usability audit scores" } },
+  { label: "AI-assisted UX workflows", viz: "pipeline", proof: "PRD synthesis, workflow mapping and Cursor builds, with AI doing the sorting.", figure: { value: "~70%", label: "less onboarding complexity" } },
+  { label: "Information architecture", viz: "tree", proof: "Nested configuration flattened into structures people can scan in one pass." },
+  { label: "Design systems", viz: "tokens", proof: "Led a Carbon Design System migration; reusable patterns cut UI rework." },
+  { label: "Accessibility", viz: "contrast", proof: "Accessibility made the default through the Carbon migration, not an audit afterthought.", figure: { value: "WCAG", label: "by default" } },
+  { label: "RBAC & multi-tenant admin", viz: "matrix", proof: "Roles and permissions flattened into one view that reads like a sentence." },
+  { label: "React-aware prototyping", viz: "code", proof: "Layouts validated in real React code and GitLab previews before handoff.", figure: { value: "~30%", label: "fewer revision cycles" } },
+] as const;
+
+export type CapabilityViz = (typeof capabilities)[number]["viz"];
 
 export const workflow = {
   title: "From PRD to production, without the guesswork.",

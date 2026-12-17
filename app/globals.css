@@ -459,16 +459,126 @@ html[data-style="dawn"] .text-link:hover { color: var(--focus); }
 .pane-strip:hover .strip-go { translate: 4px 0; }
 
 /* ---------- Capabilities ---------- */
-.capabilities { padding: 0 var(--pad); }
-.capabilities ul { display: flex; flex-wrap: wrap; gap: 8px; }
-.capabilities li {
+.capabilities { position: relative; z-index: 5; padding: 0 var(--pad); }
+.cap-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.cap-list li { position: relative; transition: opacity 0.4s var(--ease-fluid); }
+/* One chip speaks at a time: the rest step back */
+.cap-list[data-active] li:not([data-open]) { opacity: 0.45; }
+.cap-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
   padding: 8px 16px;
+  border: 0;
   border-radius: var(--radius-pill);
   background: var(--veil);
   box-shadow: inset 0 0 0 1px var(--veil);
   color: var(--ink-2);
+  font: inherit;
   font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.35s var(--ease-fluid), box-shadow 0.35s var(--ease-fluid), color 0.35s var(--ease-fluid), translate 0.5s var(--ease-spring);
 }
+/* The chip never changes size when it opens: a wider chip could wrap to the next row, slip out from under the pointer and flicker */
+.cap-dot { position: absolute; top: 50%; left: 6px; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: var(--accent); scale: 0; transition: scale 0.5s var(--ease-spring); }
+[data-open] > .cap-chip {
+  background: var(--veil-2);
+  box-shadow: inset 0 0 0 1px var(--accent-ring), 0 0 0 5px var(--veil);
+  color: var(--ink);
+  translate: 0 -2px;
+}
+[data-open] > .cap-chip .cap-dot { scale: 1; }
+
+/* The pane rises out of the chip */
+.cap-pop {
+  --shift: 0px;
+  position: absolute;
+  z-index: 10;
+  bottom: calc(100% + 14px);
+  left: 50%;
+  display: grid;
+  gap: 10px;
+  width: min(300px, calc(100vw - 32px));
+  padding: 14px 16px 16px;
+  /* The reveal on the strip leaves a filter behind, which keeps backdrop blur from seeing past it,
+     so this pane carries its own near-solid ground to stay readable over the hero */
+  background: color-mix(in oklch, var(--paper) 97%, transparent);
+  text-align: left;
+  translate: calc(-50% + var(--shift)) 10px;
+  scale: 0.94;
+  transform-origin: 50% 100%;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.3s var(--ease-fluid), translate 0.55s var(--ease-spring), scale 0.55s var(--ease-spring), visibility 0s linear 0.3s;
+}
+.cap-pop[data-side="below"] { top: calc(100% + 14px); bottom: auto; transform-origin: 50% 0; translate: calc(-50% + var(--shift)) -10px; }
+[data-open] > .cap-pop { translate: calc(-50% + var(--shift)) 0; scale: 1; opacity: 1; visibility: visible; transition-delay: 0s; }
+.cap-viz { display: block; width: 100%; height: auto; border-radius: var(--radius-inner); background: var(--veil); box-shadow: inset 0 0 0 1px var(--veil); }
+.cap-proof { color: var(--ink-2); font-size: 14px; line-height: 1.45; }
+.cap-figure { display: flex; align-items: baseline; gap: 8px; padding-top: 10px; border-top: 1px solid var(--veil-2); color: var(--muted); font-size: 13px; }
+.cap-figure strong { display: inline-block; color: var(--apricot-ink); font-family: var(--font-display); font-size: 22px; font-weight: 500; letter-spacing: var(--tracking-display); }
+
+/* The drawings. Every resting state is the finished picture, so with motion off it still reads;
+   the keyframes only say where each part comes from. */
+.cap-viz * { fill: none; stroke-linecap: round; stroke-linejoin: round; transform-box: fill-box; transform-origin: center; }
+.cap-viz text { font-family: var(--font-body); stroke: none; }
+.v-line { stroke: var(--muted); stroke-width: 1.5; }
+.v-acc { stroke: var(--accent); stroke-width: 2.5; }
+.v-apr { stroke: var(--apricot-ink); stroke-width: 1.5; }
+.v-acc-fill { fill: var(--accent); }
+.v-tangle { stroke: var(--muted); stroke-width: 1.5; opacity: 0.22; }
+.v-node { fill: var(--veil-2); stroke: var(--veil-2); }
+.v-flag { fill: var(--accent); stroke: var(--accent); }
+.v-ring { stroke: var(--accent); stroke-width: 1.5; opacity: 0; }
+.v-pill { fill: var(--paper); stroke: var(--rule); }
+.v-pill-acc { fill: var(--accent); stroke: var(--accent); }
+.v-label { fill: var(--ink-2); font-size: 10.5px; font-weight: 500; }
+.v-label-acc { fill: var(--accent-ink); }
+.v-label-left { text-anchor: start; }
+.v-glyph { fill: var(--accent); }
+.v-tiny { fill: var(--muted); font-size: 9px; }
+.v-apr-text { fill: var(--apricot-ink); }
+.v-runner { fill: var(--apricot-ink); }
+.v-leaf { fill: var(--veil-2); stroke: var(--rule); }
+.v-card { fill: var(--paper); stroke: var(--rule); }
+.v-bar { fill: var(--rule); }
+.v-bar-acc { fill: var(--accent); }
+.v-swatch { stroke: none; }
+.v-sw0 { fill: var(--accent); }
+.v-sw1 { fill: var(--accent-hi); }
+.v-sw2 { fill: var(--apricot); }
+.v-sw3 { fill: var(--ink-2); }
+.v-sw4 { fill: var(--muted); }
+.v-sw5 { fill: var(--rule); }
+.v-track { fill: var(--veil-2); }
+.v-focus { stroke: var(--focus); stroke-width: 2; }
+.cap-viz .v-aa { fill: var(--ink); font-family: var(--font-display); font-size: 26px; font-weight: 500; }
+.v-empty { stroke: var(--rule); stroke-width: 1.5; }
+.v-check { stroke: var(--accent-ink); stroke-width: 2; }
+.v-caret { fill: var(--accent); }
+.v-grow { transform-origin: left center; }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-open] .v-draw { animation: v-draw 0.9s var(--ease-fluid) calc(var(--i, 0) * 110ms + 120ms) backwards; }
+  [data-open] .v-pop { animation: v-pop 0.6s var(--ease-spring) calc(var(--i, 0) * 70ms + 80ms) backwards; }
+  [data-open] .v-grow { animation: v-grow 0.7s var(--ease-fluid) calc(var(--i, 0) * 90ms + 150ms) backwards; }
+  [data-open] .v-tangle { animation: v-settle 1.1s var(--ease-fluid) backwards; }
+  [data-open] .v-node { animation: v-pop 0.5s var(--ease-spring) calc(var(--i, 0) * 50ms) backwards; }
+  [data-open] .v-flag { animation: v-pop 0.5s var(--ease-spring) calc(var(--i, 0) * 50ms) backwards, v-heal 1.4s var(--ease-fluid) 0.5s backwards; }
+  [data-open] .v-ring { animation: v-ring 1.6s var(--ease-fluid) 0.6s infinite; }
+  [data-open] .v-runner { animation: v-run 2.4s var(--ease-fluid) 0.6s infinite; }
+  [data-open] .v-caret { animation: v-blink 1s steps(1) infinite; }
+  [data-open] .cap-figure strong { animation: v-pop 0.6s var(--ease-spring) 0.35s backwards; }
+}
+@keyframes v-draw { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+@keyframes v-pop { from { opacity: 0; scale: 0.4; } }
+@keyframes v-grow { from { opacity: 0; scale: 0 1; } }
+@keyframes v-settle { from { opacity: 0.9; } }
+@keyframes v-heal { 0%, 45% { fill: var(--apricot); stroke: var(--apricot); } }
+@keyframes v-ring { from { opacity: 0.8; scale: 0.5; } to { opacity: 0; scale: 1.3; } }
+@keyframes v-run { from { translate: 0 0; opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } to { translate: 180px 0; opacity: 0; } }
+@keyframes v-blink { 50% { opacity: 0; } }
 
 /* ---------- Work: the tour ---------- */
 .tour { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; gap: clamp(32px, 5vw, 80px); }

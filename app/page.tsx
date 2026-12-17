@@ -2,7 +2,8 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import { SiteHeader } from "@/components/site-header";
 import { WorkTour } from "@/components/work-tour";
-import { alsoWork, capabilities, differentiators, hero, metrics, narrative, quote, toolkit, workflow } from "./data/content";
+import { CapabilityMap } from "@/components/capability-map";
+import { alsoWork, differentiators, hero, metrics, narrative, quote, toolkit, workflow } from "./data/content";
 import { projectsData } from "./data/projects";
 import { siteConfig } from "./data/site";
 
@@ -65,9 +66,9 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Capabilities, as quiet chips */}
+        {/* Capabilities, as quiet chips that each open a drawn infographic */}
         <section className="capabilities" aria-label="Capabilities" data-reveal>
-          <ul>{capabilities.map((item) => <li key={item}>{item}</li>)}</ul>
+          <CapabilityMap />
         </section>
 
         {/* Work: a ruled list beside one glass pane */}
