@@ -38,7 +38,7 @@ export default function Home() {
 
           <div className="hero-stage">
             <figure className="hero-portrait" data-enter style={{ "--d": 2 } as CSSProperties}>
-              <Image src="/images/allwin-hero-dark-cutout.png" alt="Portrait of Allwin Alex" fill priority sizes="(max-width: 900px) 92vw, 44vw" />
+              <Image src="/images/allwin-hero-light-cutout.png" alt="Portrait of Allwin Alex" fill priority sizes="(max-width: 900px) 92vw, 44vw" />
             </figure>
 
             <aside className="hero-pane glass" aria-label="At a glance" data-enter style={{ "--d": 5 } as CSSProperties}>

@@ -80,7 +80,9 @@
   --dawn-glass-hi: inset 0 1px 0 oklch(100% 0 0 / 0.9), inset 0 0 0 1px oklch(21% 0.016 268 / 0.07);
   --dawn-shadow-card: 0 30px 70px -30px oklch(30% 0.03 268 / 0.35);
   --dawn-sheen: oklch(100% 0 0 / 0.6);
-  --dawn-stage-light: oklch(99.6% 0.001 250);
+  /* The portrait sits on a bright white studio sweep, a consulting-profile headshot */
+  --dawn-stage-light: oklch(100% 0 0);
+  --dawn-stage-edge: oklch(97.4% 0.002 250);
   --dawn-card: oklch(99.8% 0.001 250);
   --dawn-well-rule: oklch(91% 0.004 250);
 
@@ -134,6 +136,7 @@ html[data-style="dawn"] {
   --shadow-card: var(--dawn-shadow-card);
   --sheen: var(--dawn-sheen);
   --stage-light: var(--dawn-stage-light);
+  --stage-edge: var(--dawn-stage-edge);
 }
 
 /* ---------- Base ---------- */
@@ -434,10 +437,13 @@ html[data-style="dawn"] .text-link:hover { color: var(--focus); }
   inset: 0 0 0 14%;
   overflow: hidden;
   border-radius: var(--radius-card);
-  background: radial-gradient(ellipse 80% 70% at 50% 28%, var(--stage-light), var(--paper-2) 72%);
+  background: radial-gradient(ellipse 80% 70% at 50% 28%, var(--stage-light), var(--stage-edge, var(--paper-2)) 72%);
   box-shadow: var(--glass-hi);
 }
-.hero-portrait img { object-fit: cover; object-position: 50% 6%; }
+.hero-portrait img { object-fit: cover; object-position: 50% 0; }
+/* Headroom above the crown, as a studio headshot has. The cut-out is transparent, so the white
+   sweep fills it; the overrides beat the inline box that a fill image is given. */
+.hero-portrait img { top: 7% !important; height: 93% !important; }
 
 .hero-pane { position: absolute; bottom: -32px; left: 0; width: min(400px, 76%); padding: 16px 20px 20px; }
 .pane-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--veil-2); }
