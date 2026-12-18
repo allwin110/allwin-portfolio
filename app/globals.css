@@ -467,7 +467,10 @@ html[data-style="dawn"] .text-link:hover { color: var(--focus); }
 /* Crop from the head down, keeping the headroom; a light grade lifts the photo toward the page */
 .hero-portrait img { object-fit: cover; object-position: 50% 12%; filter: var(--portrait-grade); }
 
-.hero-pane { position: absolute; bottom: -32px; left: 0; width: min(400px, 76%); padding: 16px 20px 20px; }
+/* The pane starts below the chin, so the face stays clear, and hangs past the photo's foot;
+   the stage keeps room under itself for the part that hangs */
+.hero-stage { margin-bottom: 176px; }
+.hero-pane { position: absolute; top: 62%; left: 0; width: min(400px, 76%); padding: 16px 20px 20px; }
 .pane-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--veil-2); }
 .pane-title { font-family: var(--font-display); font-size: 17px; font-weight: 500; line-height: 1.3; }
 .pane-sub { color: var(--muted); font-size: 14px; }
@@ -950,9 +953,9 @@ html.style-transition::view-transition-new(root) { animation: pour-in 0.8s var(-
   .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-top: 112px; }
   .hero-copy, .hero-stage { grid-column: 1; }
   .hero-title { font-size: clamp(38px, 10vw, 60px); }
-  .hero-stage { display: grid; height: auto; min-height: 0; margin-top: 16px; }
+  .hero-stage { display: grid; height: auto; min-height: 0; margin-top: 16px; margin-bottom: 0; }
   .hero-portrait { position: relative; inset: auto; aspect-ratio: 4 / 5; max-height: 64svh; }
-  .hero-pane { position: relative; bottom: auto; left: auto; width: auto; margin: -96px 12px 0; }
+  .hero-pane { position: relative; top: auto; bottom: auto; left: auto; width: auto; margin: -48px 12px 0; }
 
   .tour { grid-template-columns: minmax(0, 1fr); }
   .tour-pane { display: none; }
